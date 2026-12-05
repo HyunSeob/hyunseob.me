@@ -452,6 +452,9 @@
       color: var(--text-primary);
       transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
     }
+    /* App icon: the image fills the box with the iOS-style rounded square. */
+    .icon-box.icon-app { overflow: hidden; border: 0; border-radius: 7px; background: none; box-shadow: 0 0 0 1px var(--icon-border); }
+    .icon-box.icon-app img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .item:hover .icon-box, .item.selected .icon-box {
       transform: scale(1.06);
       border-color: var(--item-active-border);
@@ -666,6 +669,13 @@
             { title: 'NOT IDEAL', subtitle: 'notideal.fyi', url: 'https://notideal.fyi', icon: 'globe', accent: 'var(--accent)', shortcut: '6', keywords: ['not ideal', 'project'] },
             { title: 'Email', subtitle: 'mail@hyunseob.me', copy: 'mail@hyunseob.me', icon: 'mail', shortcut: 'C', keywords: ['email', 'mail', 'contact'] }
           ]
+        },
+        {
+          id: 'games',
+          label: 'GAMES',
+          items: [
+            { title: '조선 스쿼드', subtitle: '조선 민화 로그라이크 오토배틀러', url: 'https://notideal.fyi/joseonsquad/', image: '/icons/joseon-squad.png', shortcut: '7', keywords: ['joseon squad', '조선 스쿼드', 'notideal.fyi/joseonsquad', 'game', '게임', '오토배틀러'] }
+          ]
         }
       ]
     };
@@ -769,14 +779,16 @@
           }
 
           const iconStyle = item.accent ? ` style="color:${item.accent}"` : '';
-          const iconSvg = ICONS[item.icon] || ICONS.link;
+          const iconSvg = item.image
+            ? `<img src="${item.image}" alt="" width="32" height="32" loading="lazy" decoding="async">`
+            : (ICONS[item.icon] || ICONS.link);
           const kbdHtml = item.shortcut ? `<span class="kbd kbd-hide-mobile">${item.shortcut}</span>` : '';
           const pillHtml = isCopy ? `<span class="copied-pill">Copied ✓</span>` : '';
           const rightIcon = isCopy ? ICONS.copy : ICONS.arrow;
 
           el.innerHTML = `
             <span class="item-left">
-              <span class="icon-box"${iconStyle}>${iconSvg}</span>
+              <span class="icon-box${item.image ? ' icon-app' : ''}"${iconStyle}>${iconSvg}</span>
               <span class="item-text">
                 <span class="item-title">${item.title}</span>
                 <span class="item-sub">${item.subtitle}</span>
@@ -870,6 +882,12 @@
           return;
         }
         if (e.key === 'Enter') {
+          // A focused link or button opens itself; only the search box (or nothing focused) runs the selected row.
+          const focused = document.activeElement;
+          if (focused && focused !== search && focused !== document.body) {
+            if (focused.matches('.item:not(a)')) { flashPress(focused); focused.click(); }
+            return;
+          }
           const active = listEl.querySelector('.item.selected');
           if (active) {
             flashPress(active);

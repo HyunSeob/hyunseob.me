@@ -85,6 +85,20 @@
           "keywords": ["email", "mail", "contact", "copy", "이메일", "메일"]
         }
       ]
+    },
+    {
+      "id": "games",
+      "label": "GAMES",
+      "items": [
+        {
+          "title": "조선 스쿼드",
+          "subtitle": "조선 민화 로그라이크 오토배틀러",
+          "url": "https://notideal.fyi/joseonsquad/",
+          "image": "/icons/joseon-squad.png",
+          "shortcut": "7",
+          "keywords": ["joseon squad", "조선 스쿼드", "notideal.fyi/joseonsquad", "game", "게임", "autobattler", "오토배틀러", "roguelike", "로그라이크"]
+        }
+      ]
     }
   ]
 }
