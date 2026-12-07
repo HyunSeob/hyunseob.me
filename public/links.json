@@ -13,13 +13,13 @@
       "label": "CHANNELS",
       "items": [
         {
-          "title": "허드의 AI딸깍",
+          "title": "허드 AI",
           "subtitle": "youtube.com/@heyhudai",
           "url": "https://www.youtube.com/@heyhudai",
           "icon": "youtube",
           "accent": "#ef4444",
           "shortcut": "1",
-          "keywords": ["youtube", "video", "허드", "ai딸깍", "heyhudai", "유튜브"]
+          "keywords": ["youtube", "video", "허드", "허드 AI", "허드AI", "heyhudai", "유튜브"]
         },
         {
           "title": "Instagram",
