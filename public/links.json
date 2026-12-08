@@ -87,6 +87,20 @@
       ]
     },
     {
+      "id": "projects",
+      "label": "PROJECTS",
+      "items": [
+        {
+          "title": "Agent Wrapped 2026",
+          "subtitle": "22개 코딩 에이전트 연말 결산 · agentwrapped.pages.dev",
+          "url": "https://agentwrapped.pages.dev",
+          "image": "/icons/agent-wrapped.svg",
+          "shortcut": "8",
+          "keywords": ["agent wrapped", "wrapped", "coding agent", "claude code", "codex", "cursor", "antigravity", "에이전트", "연말 결산", "agentwrapped"]
+        }
+      ]
+    },
+    {
       "id": "games",
       "label": "GAMES",
       "items": [
