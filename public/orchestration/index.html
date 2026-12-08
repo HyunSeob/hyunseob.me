@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 오케스트레이션 실전 가이드 — hyunseob.me</title>
+  <meta name="description" content="허드 AI 영상에서 시연한 멀티 AI 오케스트레이션 5가지 방식, 복붙 프롬프트, codex-research 스킬 원문 정리." />
+  <meta name="theme-color" content="#09090b" />
+  <meta property="og:title" content="AI 오케스트레이션 5가지 실전 패턴 — 허드 AI" />
+  <meta property="og:description" content="GPT·클로드·제미나이를 한 화면에서 협업시키는 5가지 방식, 복붙 프롬프트, codex-research 스킬 전문." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hyunseob.me/orchestration" />
+  <meta property="og:image" content="https://hyunseob.me/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/6940487?v=4" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script>
+    (() => {
+      const saved = localStorage.getItem('hyunseob-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === 'dark' ? '#09090b' : '#f4f4f6';
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root,
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --dot-color: rgba(255, 255, 255, 0.045);
+      --bg-glow: radial-gradient(ellipse 68% 42% at 50% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 72%);
+      --panel-bg: rgba(17, 17, 21, 0.88);
+      --panel-solid: #111115;
+      --panel-border: rgba(255, 255, 255, 0.10);
+      --panel-border-hover: rgba(255, 255, 255, 0.18);
+      --panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --divider: rgba(255, 255, 255, 0.08);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --surface-2: rgba(255, 255, 255, 0.04);
+      --surface-3: rgba(255, 255, 255, 0.07);
+      --code-bg: #0c0c10;
+      --code-border: rgba(255, 255, 255, 0.09);
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --accent-border: rgba(129, 140, 248, 0.32);
+      --orange: #fd5214;
+      --orange-soft: rgba(253, 82, 20, 0.14);
+      --orange-border: rgba(253, 82, 20, 0.30);
+      --green: #4ade80;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --btn-primary-bg: #f4f4f5;
+      --btn-primary-fg: #09090b;
+      --btn-primary-hover: #ffffff;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f4f6;
+      --dot-color: rgba(24, 24, 27, 0.055);
+      --bg-glow: radial-gradient(ellipse 68% 42% at 50% 0%, rgba(79, 70, 229, 0.09) 0%, transparent 72%);
+      --panel-bg: rgba(255, 255, 255, 0.94);
+      --panel-solid: #ffffff;
+      --panel-border: rgba(24, 24, 27, 0.10);
+      --panel-border-hover: rgba(24, 24, 27, 0.20);
+      --panel-shadow: 0 18px 44px rgba(24, 24, 27, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --divider: rgba(24, 24, 27, 0.08);
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --surface-2: #f4f4f6;
+      --surface-3: #e8e8ee;
+      --code-bg: #f8f8fa;
+      --code-border: rgba(24, 24, 27, 0.09);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.09);
+      --accent-border: rgba(79, 70, 229, 0.24);
+      --orange: #e6460e;
+      --orange-soft: rgba(253, 82, 20, 0.09);
+      --orange-border: rgba(253, 82, 20, 0.24);
+      --green: #15803d;
+      --green-soft: rgba(22, 163, 74, 0.10);
+      --btn-primary-bg: #18181b;
+      --btn-primary-fg: #ffffff;
+      --btn-primary-hover: #27272a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        var(--bg-glow),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 720px, 24px 24px;
+      background-repeat: no-repeat, repeat;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 20px 88px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 32px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 5px 9px;
+      border-radius: 8px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .home-link:hover {
+      background: var(--surface-3);
+      color: var(--text-primary);
+    }
+
+    .crumb-sep {
+      color: var(--text-muted);
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    .crumb-cur {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .icon-btn:hover {
+      background: var(--surface-3);
+      color: var(--text-primary);
+      border-color: var(--panel-border-hover);
+    }
+    .icon-btn.square { width: 32px; padding: 0; }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4.6vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 650;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 120ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+    .btn-primary:hover { background: var(--btn-primary-hover); }
+
+    .btn-secondary {
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      border-color: var(--panel-border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--panel-border-hover);
+      background: var(--surface-3);
+    }
+
+    /* Quick Jump Nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 18px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+    }
+    .jump-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+    .jump-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    /* Agent Recommendation Callout */
+    .ai-helper-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--panel-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ai-helper-text {
+      flex: 1 1 360px;
+    }
+    .ai-helper-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ai-helper-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Pattern Cards */
+    .patterns {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--panel-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      scroll-margin-top: 76px;
+      transition: border-color 180ms ease;
+    }
+    .card:hover { border-color: var(--panel-border-hover); }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .step-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--orange);
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--panel-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .card-summary {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.62;
+    }
+
+    /* Flow Diagram Strip */
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .flow-node {
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .flow-node.hi {
+      border-color: var(--orange-border);
+      color: var(--orange);
+      background: var(--orange-soft);
+    }
+    .flow-arrow {
+      color: var(--text-muted);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* Prompt Box */
+    .prompt-block {
+      border: 1px solid var(--code-border);
+      border-radius: 12px;
+      background: var(--code-bg);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .prompt-block:last-child { margin-bottom: 0; }
+
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px 9px 14px;
+      border-bottom: 1px solid var(--divider);
+      background: var(--surface-2);
+    }
+
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .prompt-label code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-solid);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .copy-btn.copied {
+      border-color: rgba(34, 197, 94, 0.4);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .prompt-pre {
+      padding: 14px 16px;
+      font-family: "Pretendard Variable", "Pretendard", ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-x: auto;
+    }
+
+    .prompt-pre.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.62;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .meta-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-left: 2.5px solid var(--accent);
+      line-height: 1.55;
+    }
+    .meta-note.warn {
+      border-left-color: var(--orange);
+    }
+    .meta-note strong { color: var(--text-primary); }
+
+    /* Collapsible real example */
+    details.example-details {
+      margin-top: 12px;
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    details.example-details summary {
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--text-secondary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.example-details summary::-webkit-details-marker { display: none; }
+    details.example-details summary:hover { color: var(--text-primary); }
+    details.example-details summary::after {
+      content: "열기 ▾";
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    details.example-details[open] summary::after { content: "접기 ▴"; }
+    details.example-details .example-body {
+      padding: 12px 14px;
+      border-top: 1px solid var(--divider);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      line-height: 1.6;
+      background: var(--code-bg);
+    }
+
+    /* Caution & Principles Section */
+    .caution-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .mini-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .mini-card h3 {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+    .mini-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-primary);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 650;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 14px 72px; }
+      .card { padding: 18px 16px; }
+      .caution-grid { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .ai-helper-card { padding: 16px; }
+      .ai-helper-card .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-left">
+        <a class="home-link" href="/" aria-label="hyunseob.me 홈으로">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>hyunseob.me</span>
+        </a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">orchestration</span>
+      </div>
+      <div class="topbar-right">
+        <a class="icon-btn" href="https://t3.codes" target="_blank" rel="noopener noreferrer">
+          <span>T3 Code</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button class="icon-btn square" id="themeBtn" type="button" aria-label="테마 전환" title="라이트/다크 모드 전환">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">허드 AI · 멀티 AI 오케스트레이션</div>
+      <h1>GPT · 클로드 · 제미나이를<br />한 흐름으로 묶는 5가지 방식</h1>
+      <p>
+        채팅창 세 개를 오가며 복사·붙여넣기하는 대신, 말귀 잘 알아듣는 주력 AI 하나와 대화하면서
+        다른 모델의 강점과 남는 구독 토큰을 함께 쓰는 실전 패턴과 프롬프트,
+        <code>codex-research</code> 스킬 전문을 그대로 복사할 수 있게 정리했습니다.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" id="copyAgentAllBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>내 AI한테 맞춤 방식 추천받기 (프롬프트 복사)</span>
+        </button>
+        <a class="btn btn-secondary" href="https://t3.codes" target="_blank" rel="noopener noreferrer">
+          <span>T3 Code (오픈소스 · 무료 · Mac/Windows)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <nav class="jump-nav" aria-label="5가지 방식 바로가기">
+        <a class="jump-chip" href="#p1"><span class="jump-num">01</span> 모델 역할 분리 위임</a>
+        <a class="jump-chip" href="#p2"><span class="jump-num">02</span> 메타 프롬프팅 → 핸드오프</a>
+        <a class="jump-chip" href="#p3"><span class="jump-num">03</span> 만든 AI ≠ 검수 AI</a>
+        <a class="jump-chip" href="#p4"><span class="jump-num">04</span> 병렬 서브에이전트</a>
+        <a class="jump-chip" href="#p5"><span class="jump-num">05</span> 스킬로 자동화 (SKILL.md)</a>
+      </nav>
+    </section>
+
+    <div class="ai-helper-card">
+      <div class="ai-helper-text">
+        <div class="ai-helper-title">어디서부터 써야 할지 모르겠다면</div>
+        <div class="ai-helper-desc">
+          쓰고 있는 AI 에이전트에 5가지 패턴 요약을 그대로 붙여넣고,
+          <strong>“내 작업과 구독 중인 AI 기준으로 어떤 방식부터 적용하면 좋을지 추천해 줘”</strong>라고 물어보는 게 가장 빠릅니다.
+        </div>
+      </div>
+      <button class="btn btn-secondary" type="button" id="copyAgentAllBtn2">추천 요청 프롬프트 복사</button>
+    </div>
+
+    <main class="patterns">
+      <!-- 01 -->
+      <article class="card" id="p1">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">방식 01</span>
+              <span class="tag">가장 자주 쓰는 기본 패턴</span>
+              <span class="tag">모델 강점 분리 · 남는 토큰 활용</span>
+            </div>
+            <h2>말귀 잘 알아듣는 AI로 작업 잘하는 AI 조종하기</h2>
+          </div>
+        </div>
+        <p class="card-summary">
+          대화·의도 파악이 편한 주력 모델(예: 제미나이 네온, 클로드)과만 대화하고,
+          직접 말 걸면 답답하지만 지시만 잘 넘겨주면 구현·추론 결과물이 뛰어난 모델(예: GPT 아스트라)에게
+          대신 작업을 정리해 위임하는 방식입니다. 결과 요약도 주력 AI가 다시 정리해 줍니다.
+        </p>
+
+        <div class="flow">
+          <span class="flow-node">나 (짧게 의도 전달)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">주력 AI (맥락·요구사항 정리)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">하위 에이전트 (구현)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">주력 AI (결과 요약)</span>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">복붙 프롬프트 템플릿</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-1">복사</button>
+          </div>
+          <pre class="prompt-pre" id="prompt-1">[만들고 싶은 결과물과 핵심 조건을 자유롭게 설명]
+
+내 의도와 요구사항을 빠짐없이 깔끔하게 정리해서
+[위임할 모델명, 예: GPT-6.2-Astra] 서브에이전트한테 구현을 맡겨 줘.
+완료되면 어떤 파일을 어떻게 바꿨는지 핵심만 요약해서 보고해 줘.</pre>
+        </div>
+
+        <details class="example-details">
+          <summary>영상에서 실제 시연한 프롬프트 예시 보기</summary>
+          <div class="example-body">유튜브 썸네일 이미지랑 제목을 넣으면 실제 모바일 유튜브 홈 피드(320px)처럼 미리보기 해 주는 단일 HTML 웹툴(index.html)을 만들고 싶어. A/B 후보 3개를 나란히 비교할 수 있고, 제목이 2줄 넘으면 말줄임(…) 처리돼야 해. 내 의도를 깔끔하게 정리해서 GPT-6.2-Astra한테 구현 맡겨 줘.</div>
+        </details>
+      </article>
+
+      <!-- 02 -->
+      <article class="card" id="p2">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">방식 02</span>
+              <span class="tag">메타 프롬프팅</span>
+              <span class="tag">새 스레드 핸드오프</span>
+            </div>
+            <h2>프롬프트 먼저 다듬고, 모델별 새 스레드로 핸드오프하기</h2>
+          </div>
+        </div>
+        <p class="card-summary">
+          처음부터 긴 프롬프트를 사람이 다 쓰지 않고 AI와 대화하며 작업용 프롬프트를 먼저 설계한 뒤(메타 프롬프팅),
+          복사·붙여넣기 없이 T3 Code에서 작업 성격에 맞는 모델(예: X 게시물용 GPT Sol, 쇼츠 대본용 Claude Opus)로
+          새 스레드를 바로 생성해 이어 가는 방식입니다. <code>@스레드</code> 멘션으로 기존 작업 맥락도 끌어올 수 있습니다.
+        </p>
+
+        <div class="flow">
+          <span class="flow-node">@이전 스레드 멘션</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">프롬프트 먼저 설계·확인</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">새 스레드 A (모델 1)</span>
+          <span class="flow-arrow">+</span>
+          <span class="flow-node">새 스레드 B (모델 2)</span>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">Step 1 · 프롬프트 먼저 짜기</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-2a">복사</button>
+          </div>
+          <pre class="prompt-pre" id="prompt-2a">@[참고할 이전 스레드 또는 파일] 바탕으로
+[작업 A, 예: X(트위터) 게시물]이랑 [작업 B, 예: 유튜브 쇼츠 대본]을 각각 새 스레드로 만들려고 해.
+
+바로 스레드 생성하지 말고, 각 스레드에 넘길 실행용 프롬프트부터 먼저 짜서 보여 줘.</pre>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">Step 2 · 확정 후 모델별 새 스레드 생성</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-2b">복사</button>
+          </div>
+          <pre class="prompt-pre" id="prompt-2b">좋은 거 같아. 위 프롬프트 그대로 새 스레드 각각 만들어 줘.
+- [작업 A]: [모델 A, 예: GPT-6.2-Sol xhigh]
+- [작업 B]: [모델 B, 예: Claude Opus 5.5 high]</pre>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="card" id="p3">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">방식 03</span>
+              <span class="tag">품질 관리 필수 패턴</span>
+              <span class="tag">관점별 동시 리뷰</span>
+            </div>
+            <h2>만든 AI ≠ 검수 AI, 맥락 비운 교차 검수</h2>
+          </div>
+        </div>
+        <p class="card-summary">
+          직접 작업한 에이전트에게 “잘 됐어?”라고 물으면 자기 작업을 합리화하며 후하게 답하는 경우가 많습니다.
+          작업 맥락이 전혀 없는 새로운 에이전트를 관점별로 3개 동시에 띄워 객관적인 검수 표를 받아 냅니다.
+        </p>
+
+        <div class="flow">
+          <span class="flow-node">완성된 결과물</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">검수 ① 버그·예외</span>
+          <span class="flow-node hi">검수 ② 모바일·UX</span>
+          <span class="flow-node hi">검수 ③ 어색한 UI</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">통합 리뷰 표</span>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">복붙 프롬프트 템플릿</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-3">복사</button>
+          </div>
+          <pre class="prompt-pre" id="prompt-3">방금 만든 [파일명/기능]을 작업한 에이전트 말고, 맥락이 완전히 비어 있는
+[검수용 모델명, 예: GPT-6.2-Astra high] 서브에이전트 3개를 동시에 띄워서 아래 세 관점으로 각각 따로 검수하게 해 줘.
+
+1) 실제 동작 버그 · 예외 처리 누락
+2) 모바일 화면 레이아웃 · 사용성 문제
+3) AI가 만든 티가 나는 어색한 문구 · 디자인
+
+코드는 수정하지 말고, 결과를 심각도·위치·개선안이 담긴 표 하나로 합쳐서 보고해 줘.</pre>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="card" id="p4">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">방식 04</span>
+              <span class="tag">속도 최우선</span>
+              <span class="tag">독립 작업 동시 실행</span>
+            </div>
+            <h2>겹치지 않는 수정 항목 병렬 서브에이전트 처리</h2>
+          </div>
+        </div>
+        <p class="card-summary">
+          교차 검수 표처럼 수정할 항목이 여러 개 나왔을 때, 앞 작업이 끝나길 기다리지 않고
+          서로 파일·영역이 겹치지 않도록 나눠 서브에이전트를 병렬로 띄워 한 번에 처리하는 방식입니다.
+        </p>
+
+        <div class="flow">
+          <span class="flow-node">수정 목록 / 리뷰 표</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">서브 ①~④ (충돌 없는 작업 분배)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">동시 완료 · 통합 검증</span>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">복붙 프롬프트 템플릿</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-4">복사</button>
+          </div>
+          <pre class="prompt-pre" id="prompt-4">위 리뷰 표의 수정 항목들을 한 번에 다 끝내고 싶어.
+서로 파일이나 수정 영역이 겹치지 않게 작업을 나눠서
+서브에이전트를 병렬로 생성해 최대한 빠르게 처리해 줘.
+모든 서브에이전트가 끝나면 충돌이 없는지 한 번에 검증해서 알려 줘.</pre>
+        </div>
+
+        <div class="meta-note warn">
+          <strong>토큰 주의:</strong> 병렬 실행은 속도가 빠른 대신 각 에이전트가 맥락을 따로 읽어 토큰 소모가 커집니다.
+          시간이 급하거나 남는 구독 토큰을 빠르게 소진하고 싶을 때 선택적으로 쓰는 편이 좋습니다.
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="card" id="p5">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">방식 05</span>
+              <span class="tag">스킬 자동화</span>
+              <span class="tag">컨텍스트 오염 방지</span>
+            </div>
+            <h2>반복되는 오케스트레이션을 스킬(<code>codex-research</code>)로 고정하기</h2>
+          </div>
+        </div>
+        <p class="card-summary">
+          방식 1~4처럼 매번 모델을 직접 지정하는 패턴이 반복된다면 아예 <code>SKILL.md</code>로 만들어 두면 됩니다.
+          <code>codex-research</code>는 긴 자료 조사나 로컬 기록 탐색이 필요할 때 메인 에이전트가 알아서 Codex 서브에이전트에
+          조사를 위임하고 정제된 결론만 받아오도록 만들어, 메인 대화의 맥락 오염과 토큰 낭비를 막아 줍니다.
+        </p>
+
+        <div class="flow">
+          <span class="flow-node">자료 조사 요청</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">codex-research 자동 감지</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">격리된 Codex 탐색</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">정제된 결론만 메인에 전달</span>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">
+              <span>codex-research / SKILL.md 전문</span>
+              <code>~/.agents/skills/codex-research/SKILL.md</code>
+            </span>
+            <div class="prompt-actions">
+              <button class="copy-btn" type="button" id="downloadSkillBtn">다운로드</button>
+              <button class="copy-btn" type="button" data-copy-target="skill-md">전문 복사</button>
+            </div>
+          </div>
+          <pre class="prompt-pre mono" id="skill-md">---
+name: codex-research
+description: "본격적인 리서치·조사·사례 탐색·로컬 기록 분석·복잡한 코드나 로그의 원인 분석 요청에 사용한다. 메인 대화의 맥락 오염과 토큰 소모를 줄이기 위해 탐색과 근거 수집은 별도의 Codex 세션(다른 에이전트면 Codex 위임, Codex 메인 세션이면 서브에이전트 격리)에 맡기고 정제된 결론과 한계만 돌려받는다. 단순 개념 설명, 파일·함수 한두 곳만 보면 끝나는 짧은 조회, 조사 없이 실행만 요청한 작업에는 적용하지 않는다."
+---
+
+# Codex 리서치
+
+사용자의 질문·판단·다음 행동에 필요한 조사를 수행한다. 조사 방식, 깊이, 산출물, 완료 기준은 요청의 맥락에 맞게 정한다.
+
+## 1. 맥락과 조사 질문 정리
+
+- 현재 대화와 관련 자료에서 대상·범위·완료 기준을 먼저 파악한다. 이미 분명하면 불필요한 되묻기 없이 바로 조사한다.
+- 해석에 따라 결론이 크게 달라지는 빈칸만 질문한다. 직접 확인할 수 있는 문서·코드·기록은 먼저 읽는다.
+- 사용자의 예상 결론도 검토할 가설로 취급하고, 지지 근거와 함께 반례·제약도 함께 살핀다.
+
+## 2. 직접 조사와 위임 규칙
+
+조사는 항상 Codex 공급자의 모델이 맡고, 탐색 과정이 메인 대화의 컨텍스트를 오염시키지 않게 별도 세션·서브에이전트로 격리한다.
+
+- **이미 위임·격리된 Codex(하위 스레드·서브에이전트)라면:** 전달된 조사 범위를 직접 수행한다. 다시 재위임하지 않는다.
+- **요청을 받은 메인 에이전트가 Codex라면:**
+  - 설계·구현 대화를 이어 가는 중이라 탐색이 길어질 조사라면, 서브에이전트로 격리해 조사하고 정제된 결론만 받아 온다.
+  - 이미 조사만 하려고 새로 연 Codex 세션이거나 서브에이전트를 지원하지 않으면 직접 조사한다.
+- **다른 에이전트(Gemini, Claude 등)가 받았다면:** 관련 맥락과 조사 질문을 정리해 Codex에 위임하고, 돌아온 결과를 원래 요청과 대조해 전달한다.
+  - 기본 모델은 위임 시점에 사용 가능한 **최신 Codex 추론 모델**(예: `gpt-6.2-sol` 등 가장 높은 버전, 추론 강도는 `high` 또는 `ultra` — 본인 구독·환경에 맞춰 조정)로 고른다.
+  - 사용자가 이번 요청에서 특정 모델이나 강도를 지정했다면 그 지시를 우선한다.
+
+## 3. 위임할 때 전달할 맥락
+
+부모 대화 기록이 자동 전달된다고 가정하지 말고, 아래 내용을 하나의 작업 지시로 정리해 넘긴다.
+
+- 사용자의 원래 요청, 조사 대상과 배경, 이번 범위와 완료 기준
+- 답해야 할 핵심 질문, 주요 용어가 가리키는 대상, 현재 조건과 제약
+- 이미 확인된 결정과 아직 검증하지 않은 가설
+- 접근 가능한 관련 문서·코드·기록 위치
+- 조사만 맡길 때는 **코드·설정 파일을 수정하지 않는다**는 경계 명시 (비밀번호·API 키 등 자격증명은 지시문에 넣지 않는다)
+
+## 4. 환경별 실행 방법
+
+### T3 Code (`delegate_task` 지원 환경)
+1. 첫 위임 전 `orchestrator_capabilities`로 Codex 공급자와 사용 가능한 모델·추론 옵션을 확인한다.
+2. 확인된 Codex 공급자와 모델로 `delegate_task`를 호출한다(`role: "research"`).
+3. 조사 목적을 이유로 실행 권한을 임의로 높이거나 별도 워크트리를 만들지 않는다.
+
+### T3 Code 밖 (로컬 Codex CLI 환경)
+호스트 위임 기능이 없는 환경에서는 로컬 `codex exec`로 격리 실행한다.
+
+```sh
+codex exec -C "$research_cwd" \
+  -m "&lt;사용할 Codex 모델 ID&gt;" \
+  -o "$research_result" \
+  - &lt; "$research_prompt"
+```
+
+## 5. 근거 수집과 결과 전달
+
+- **외부 자료:** 기억으로 단정하지 말고 공식 문서·원본 글·실제 구현 등 1차 출처를 확인한다.
+- **실제 반응·사례:** 홍보 문구, 제작자 자기보고, 직접 확인된 결과를 구분한다.
+- **코드·로그 분석:** 실제 실행 경로와 재현 조건을 추적해 가능성·관측 사실·검증 결과를 구분한다.
+- **충분성 판단과 보고:** 결론을 먼저 제시하고 핵심 근거(출처 링크 또는 파일 위치)와 조사 범위의 한계·미확인 사항을 함께 정리한다.
+- 위임 결과를 그대로 복붙해 끝내지 말고, 부모 에이전트가 원래 질문에 빠진 부분이 없는지 대조한 뒤 전달한다.</pre>
+        </div>
+
+        <div class="meta-note">
+          <strong>적용 위치:</strong> 사용하는 에이전트에 따라
+          <code>~/.agents/skills/codex-research/SKILL.md</code> 또는
+          <code>~/.claude/skills/codex-research/SKILL.md</code>에 저장하면, 이후 긴 조사 요청 시 에이전트가 자동으로 꺼내 읽습니다.
+        </div>
+      </article>
+    </main>
+
+    <section class="caution-grid" aria-label="주의할 점">
+      <div class="mini-card">
+        <h3>억지 역할 놀이 ≠ 실전 오케스트레이션</h3>
+        <p>
+          한 가지 일의 앞뒤 단계를 CEO·CTO처럼 억지로 회사 구조로 쪼개면 오히려 맥락이 새며 품질이 떨어집니다.
+          모델별 강점 분리, 메타 프롬프팅, 맥락 격리(리뷰·리서치)처럼 분명한 목적이 있을 때만 나누는 게 핵심입니다.
+        </p>
+      </div>
+      <div class="mini-card">
+        <h3>토큰 소모와 적용 기준</h3>
+        <p>
+          굳이 쪼갤 필요 없는 단순 작업에 서브에이전트나 핸드오프를 남발하면 토큰만 빠르게 닳습니다.
+          남는 구독 토큰을 효율적으로 태우거나, 교차 검수·메타 프롬프팅으로 품질을 끌어올릴 때 주로 활용하세요.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© HyunSeob · 허드 AI</span>
+      <div class="footer-links">
+        <a href="/">hyunseob.me</a>
+        <a href="https://www.youtube.com/@heyhudai" target="_blank" rel="noopener noreferrer">YouTube (@heyhudai)</a>
+        <a href="https://t3.codes" target="_blank" rel="noopener noreferrer">T3 Code</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function renderThemeIcon(theme) {
+        if (theme === 'dark') {
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+        } else {
+          themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        }
+      }
+
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem('hyunseob-theme', theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#09090b' : '#f4f4f6';
+        renderThemeIcon(theme);
+      }
+
+      renderThemeIcon(root.getAttribute('data-theme') || 'dark');
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+      });
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      async function copyText(text, btn) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        if (btn) {
+          const prev = btn.textContent;
+          btn.classList.add('copied');
+          btn.textContent = '복사됨 ✓';
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.textContent = prev;
+          }, 1600);
+        }
+        showToast('클립보드에 복사했습니다');
+      }
+
+      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (el) copyText(el.textContent.trim(), btn);
+        });
+      });
+
+      const agentRecommendPrompt = `아래는 멀티 AI 오케스트레이션 5가지 실전 방식입니다.
+
+1. 모델 역할 분리 위임: 말귀 잘 알아듣는 주력 AI가 의도·요구사항을 정리해 구현·추론이 강한 다른 AI 서브에이전트에게 위임
+2. 메타 프롬프팅 → 새 세션 핸드오프: 대화로 프롬프트를 먼저 다듬은 뒤 작업 성격에 맞는 모델의 새 스레드로 넘기기
+3. 만든 AI ≠ 검수 AI 교차 검수: 맥락이 비어 있는 새 에이전트 여러 개를 동시에 띄워 관점별 리뷰 표 받기
+4. 병렬 서브에이전트 처리: 겹치지 않는 수정 항목들을 파일 소유권 나눠서 병렬로 빠르게 처리
+5. 스킬(SKILL.md)로 반복 오케스트레이션 자동화: 긴 조사·로컬 탐색처럼 메인 맥락을 오염시키는 작업을 별도 리서치 에이전트로 자동 위임
+
+지금 내 작업 환경과 내가 주로 하는 일, 구독 중인 AI 모델을 물어봐 준 뒤, 위 5가지 중 어떤 방식부터 어떻게 적용하면 좋을지 맞춤으로 추천해 줘.`;
+
+      ['copyAgentAllBtn', 'copyAgentAllBtn2'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => copyText(agentRecommendPrompt));
+        }
+      });
+
+      document.getElementById('downloadSkillBtn').addEventListener('click', () => {
+        const text = document.getElementById('skill-md').textContent;
+        const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SKILL.md';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('SKILL.md 다운로드를 시작했습니다');
+      });
+
+      // Lightweight pageview ping (reuses hyunseob.me D1 analytics)
+      try {
+        fetch('/api/event', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ kind: 'view', target: 'orchestration', ref: document.referrer || '' }),
+          keepalive: true,
+        }).catch(() => {});
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
