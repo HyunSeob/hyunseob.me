@@ -417,14 +417,146 @@
       gap: 14px;
     }
 
-    .video-stage {
+    .video-slot {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 11px;
+      background: transparent;
+      border: 1px dashed transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-card.pip-active .video-slot {
+      background: var(--code-bg);
+      border-color: var(--panel-border);
+    }
+    .video-slot-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      padding: 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .video-card.pip-active .video-slot-placeholder {
+      display: flex;
+    }
+    .video-dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-solid);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .video-dock-btn:hover {
+      border-color: var(--orange-border);
+      background: var(--orange-soft);
+    }
+
+    .video-shell {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 11px;
       overflow: hidden;
       background: #000;
       border: 1px solid var(--code-border);
+    }
+    .video-shell.is-pip {
+      position: fixed;
+      inset: auto 20px 20px auto;
+      width: 400px;
+      max-width: calc(100% - 24px);
+      z-index: 90;
+      border-radius: 13px;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border-hover);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    .video-shell.is-pip.pip-lg {
+      width: 580px;
+      max-width: calc(100% - 32px);
+    }
+
+    .video-pip-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px 7px 12px;
+      background: var(--panel-solid);
+      border-bottom: 1px solid var(--divider);
+      font-size: 12px;
+    }
+    .video-shell.is-pip .video-pip-bar {
+      display: flex;
+    }
+    .video-pip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      color: var(--text-primary);
+      font-weight: 650;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .video-pip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+    .video-pip-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .pip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .pip-btn:hover {
+      background: var(--surface-3);
+      color: var(--text-primary);
+      border-color: var(--panel-border-hover);
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
     }
 
     .video-thumb-btn {
@@ -1081,6 +1213,13 @@
       .home-link { padding: 5px 6px; font-size: 13px; }
       .card, .skills-repo-card, .video-card { padding: 18px 16px; }
       .video-compact { grid-template-columns: 1fr; gap: 14px; }
+      .video-shell.is-pip,
+      .video-shell.is-pip.pip-lg {
+        inset: 68px 12px auto 12px;
+        width: auto;
+        max-width: none;
+      }
+      .pip-size-btn { display: none; }
       .card-head { flex-wrap: wrap; gap: 10px; }
       .caution-grid, .skills-grid { grid-template-columns: 1fr; }
       .btn { width: 100%; }
@@ -1164,21 +1303,40 @@
 
     <section class="video-card" id="video-card" aria-label="허드 AI 시연 영상">
       <div class="video-compact">
-        <div class="video-stage" id="videoStage">
-          <button class="video-thumb-btn" type="button" id="videoPlayBtn" data-play-start="0" aria-label="시연 영상 재생하기">
-            <img
-              src="https://i.ytimg.com/vi/DIOWx683NdU/maxresdefault.jpg"
-              alt="클로드·코덱스·제미나이 한 팀으로 굴리는 법 (feat. T3 Code) 썸네일"
-              width="1280"
-              height="720"
-              decoding="async"
-              onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DIOWx683NdU/hqdefault.jpg';"
-            />
-            <span class="video-play-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-            </span>
-            <span class="video-duration">13:30</span>
-          </button>
+        <div class="video-slot" id="videoSlot">
+          <div class="video-slot-placeholder">
+            <span>미니 플레이어(PiP)로 재생 중입니다</span>
+            <button class="video-dock-btn" type="button" id="videoDockInlineBtn">여기로 크게 가져오기</button>
+          </div>
+          <div class="video-shell" id="videoShell">
+            <div class="video-pip-bar">
+              <span class="video-pip-label">
+                <span class="video-pip-dot" aria-hidden="true"></span>
+                <span id="videoPipTitle">실제 시연 영상</span>
+              </span>
+              <div class="video-pip-actions">
+                <button class="pip-btn pip-size-btn" type="button" id="pipSizeBtn" title="미니 플레이어 크기 전환">크게</button>
+                <button class="pip-btn" type="button" id="pipReturnBtn" title="상단 플레이어 위치로 이동">↑ 본문</button>
+                <button class="pip-btn" type="button" id="pipCloseBtn" aria-label="미니 플레이어 닫기" title="닫기">✕</button>
+              </div>
+            </div>
+            <div class="video-stage" id="videoStage">
+              <button class="video-thumb-btn" type="button" id="videoPlayBtn" data-play-start="0" aria-label="시연 영상 재생하기">
+                <img
+                  src="https://i.ytimg.com/vi/DIOWx683NdU/maxresdefault.jpg"
+                  alt="클로드·코덱스·제미나이 한 팀으로 굴리는 법 (feat. T3 Code) 썸네일"
+                  width="1280"
+                  height="720"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DIOWx683NdU/hqdefault.jpg';"
+                />
+                <span class="video-play-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                </span>
+                <span class="video-duration">13:30</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="video-meta">
@@ -1714,16 +1872,58 @@ codex exec -C "$research_cwd" \
         showToast('git clone 복사됨 · 유용하셨다면 저장소에 ★ Star도 눌러 주세요!');
       });
 
-      // Lite YouTube embed (click-to-play + chapter jump)
+      // Lite YouTube embed (click-to-play + seamless in-page PiP + chapter jump)
       (() => {
         const VIDEO_ID = 'DIOWx683NdU';
+        const CHAPTER_LABELS = {
+          0: '00:00 · 전체 시연 영상',
+          179: '02:59 · T3 Code 소개',
+          250: '04:10 · ① 모델 역할 분리 위임',
+          355: '05:55 · ② 메타 프롬프팅 핸드오프',
+          447: '07:27 · ③ 만든 AI ≠ 검수 AI',
+          506: '08:26 · ④ 병렬 서브에이전트',
+          564: '09:24 · ⑤ 스킬로 자동화',
+        };
         const card = document.getElementById('video-card');
+        const slot = document.getElementById('videoSlot');
+        const shell = document.getElementById('videoShell');
         const stage = document.getElementById('videoStage');
         const closeBtn = document.getElementById('videoCloseBtn');
-        if (!card || !stage || !closeBtn) return;
+        const pipTitle = document.getElementById('videoPipTitle');
+        const pipSizeBtn = document.getElementById('pipSizeBtn');
+        const pipReturnBtn = document.getElementById('pipReturnBtn');
+        const pipCloseBtn = document.getElementById('pipCloseBtn');
+        const dockInlineBtn = document.getElementById('videoDockInlineBtn');
+        if (!card || !slot || !shell || !stage || !closeBtn) return;
 
         const thumbHtml = stage.innerHTML;
         const chapterChips = card.querySelectorAll('.chapter-chip[data-play-start]');
+        let isPlaying = false;
+        let slotVisible = true;
+        let forcePip = false;
+
+        function syncPipState() {
+          const shouldPip = isPlaying && (forcePip || !slotVisible);
+          shell.classList.toggle('is-pip', shouldPip);
+          card.classList.toggle('pip-active', shouldPip);
+          card.classList.toggle('playing', isPlaying && !shouldPip);
+        }
+
+        function checkSlotInView() {
+          const rect = slot.getBoundingClientRect();
+          return rect.bottom > 80 && rect.top < window.innerHeight - 40;
+        }
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              slotVisible = entries[0]?.isIntersecting ?? true;
+              syncPipState();
+            },
+            { threshold: 0.15 }
+          );
+          io.observe(slot);
+        }
 
         function trackVideo(target, startSec) {
           try {
@@ -1741,7 +1941,7 @@ codex exec -C "$research_cwd" \
           } catch {}
         }
 
-        function playAt(sec, shouldScroll) {
+        function playAt(sec, preferPip) {
           const start = Number.isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;
           const params = new URLSearchParams({
             autoplay: '1',
@@ -1759,23 +1959,31 @@ codex exec -C "$research_cwd" \
 
           stage.innerHTML = '';
           stage.appendChild(iframe);
-          card.classList.add('playing');
+          isPlaying = true;
           closeBtn.hidden = false;
+
+          if (pipTitle) {
+            pipTitle.textContent = CHAPTER_LABELS[start] || '실제 시연 영상';
+          }
 
           chapterChips.forEach((chip) => {
             chip.classList.toggle('active', Number(chip.getAttribute('data-play-start')) === start);
           });
 
-          if (shouldScroll) {
-            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          slotVisible = checkSlotInView();
+          forcePip = Boolean(preferPip);
+          syncPipState();
 
-          trackVideo(start > 0 ? 'orchestration-video-chapter' : 'orchestration-video-play', start);
+          trackVideo(preferPip ? 'orchestration-video-pip' : start > 0 ? 'orchestration-video-chapter' : 'orchestration-video-play', start);
         }
 
         function closePlayer() {
+          isPlaying = false;
+          forcePip = false;
           stage.innerHTML = thumbHtml;
-          card.classList.remove('playing');
+          card.classList.remove('playing', 'pip-active');
+          shell.classList.remove('is-pip', 'pip-lg');
+          if (pipSizeBtn) pipSizeBtn.textContent = '크게';
           closeBtn.hidden = true;
           chapterChips.forEach((chip) => chip.classList.remove('active'));
           bindThumb();
@@ -1790,6 +1998,21 @@ codex exec -C "$research_cwd" \
 
         bindThumb();
         closeBtn.addEventListener('click', closePlayer);
+        pipCloseBtn?.addEventListener('click', closePlayer);
+
+        pipSizeBtn?.addEventListener('click', () => {
+          const expanded = shell.classList.toggle('pip-lg');
+          pipSizeBtn.textContent = expanded ? '작게' : '크게';
+        });
+
+        const dockToInline = () => {
+          forcePip = false;
+          slotVisible = true;
+          syncPipState();
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        pipReturnBtn?.addEventListener('click', dockToInline);
+        dockInlineBtn?.addEventListener('click', dockToInline);
 
         document.querySelectorAll('[data-play-start]').forEach((el) => {
           if (el.id === 'videoPlayBtn') return;
