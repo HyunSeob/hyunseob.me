@@ -53,6 +53,9 @@
       --orange-border: rgba(253, 82, 20, 0.30);
       --green: #4ade80;
       --green-soft: rgba(34, 197, 94, 0.14);
+      --star: #facc15;
+      --star-soft: rgba(250, 204, 21, 0.12);
+      --star-border: rgba(250, 204, 21, 0.30);
       --btn-primary-bg: #f4f4f5;
       --btn-primary-fg: #09090b;
       --btn-primary-hover: #ffffff;
@@ -83,6 +86,9 @@
       --orange-border: rgba(253, 82, 20, 0.24);
       --green: #15803d;
       --green-soft: rgba(22, 163, 74, 0.10);
+      --star: #b45309;
+      --star-soft: rgba(245, 158, 11, 0.11);
+      --star-border: rgba(217, 119, 6, 0.28);
       --btn-primary-bg: #18181b;
       --btn-primary-fg: #ffffff;
       --btn-primary-hover: #27272a;
@@ -189,6 +195,8 @@
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
     }
     .icon-btn:hover {
@@ -197,6 +205,35 @@
       border-color: var(--panel-border-hover);
     }
     .icon-btn.square { width: 32px; padding: 0; }
+    .icon-btn.star-pill {
+      border-color: var(--star-border);
+      background: var(--star-soft);
+      color: var(--text-primary);
+    }
+    .icon-btn.star-pill:hover {
+      border-color: var(--star);
+      background: var(--star-soft);
+    }
+    .star-svg {
+      color: var(--star);
+      flex-shrink: 0;
+    }
+    .btn-primary .star-svg {
+      color: #d97706;
+    }
+    [data-theme="light"] .btn-primary .star-svg {
+      color: #facc15;
+    }
+    .star-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--star);
+      padding-left: 5px;
+      margin-left: 1px;
+      border-left: 1px solid var(--star-border);
+    }
+    .star-count[hidden] { display: none; }
 
     /* Hero */
     .hero {
@@ -275,6 +312,19 @@
     .btn-secondary:hover {
       border-color: var(--panel-border-hover);
       background: var(--surface-3);
+    }
+
+    .btn-star {
+      background: var(--star-soft);
+      color: var(--text-primary);
+      border-color: var(--star-border);
+    }
+    .btn-star:hover {
+      border-color: var(--star);
+      background: rgba(250, 204, 21, 0.18);
+    }
+    [data-theme="light"] .btn-star:hover {
+      background: rgba(245, 158, 11, 0.18);
     }
 
     /* Quick Jump Nav */
@@ -587,6 +637,152 @@
       background: var(--code-bg);
     }
 
+    /* Skills Repository Star CTA Section */
+    .skills-repo-card {
+      margin-top: 22px;
+      background:
+        radial-gradient(ellipse 70% 60% at 100% 0%, var(--star-soft) 0%, transparent 70%),
+        var(--panel-bg);
+      border: 1px solid var(--star-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--panel-shadow);
+      scroll-margin-top: 76px;
+    }
+    .skills-repo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .skills-repo-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .skills-repo-badge {
+      font-family: "Pretendard Variable", "Pretendard", sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--panel-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .skills-star-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--star-soft);
+      border: 1px solid var(--star-border);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: border-color 150ms ease, transform 120ms ease;
+    }
+    .skills-star-chip:hover {
+      border-color: var(--star);
+      transform: translateY(-1px);
+    }
+    .skills-repo-card h2 {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .skills-repo-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .skills-repo-desc strong { color: var(--text-primary); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .skill-item:hover {
+      border-color: var(--star-border);
+      background: var(--surface-2);
+    }
+    .skill-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .skill-item-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .skill-item-arrow {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .skill-item-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+    .skills-more-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .skills-more-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--panel-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+    .skills-more-chip:hover {
+      border-color: var(--panel-border-hover);
+      color: var(--text-primary);
+    }
+    .skills-repo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     /* Caution & Principles Section */
     .caution-grid {
       display: grid;
@@ -659,8 +855,11 @@
 
     @media (max-width: 640px) {
       .wrap { padding: 14px 14px 72px; }
-      .card { padding: 18px 16px; }
-      .caution-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 8px 10px; gap: 8px; }
+      .crumb-sep, .crumb-cur, .topbar-t3 { display: none; }
+      .home-link { padding: 5px 6px; font-size: 13px; }
+      .card, .skills-repo-card { padding: 18px 16px; }
+      .caution-grid, .skills-grid { grid-template-columns: 1fr; }
       .btn { width: 100%; }
       .ai-helper-card { padding: 16px; }
       .ai-helper-card .btn { width: 100%; }
@@ -679,7 +878,12 @@
         <span class="crumb-cur">orchestration</span>
       </div>
       <div class="topbar-right">
-        <a class="icon-btn" href="https://t3.codes" target="_blank" rel="noopener noreferrer">
+        <a class="icon-btn star-pill" href="https://github.com/HyunSeob/skills" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skills-topbar" title="HyunSeob/skills GitHub 저장소에서 Star 누르기">
+          <svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46l-5.86 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+          <span>skills</span>
+          <span class="star-count" data-star-count hidden></span>
+        </a>
+        <a class="icon-btn topbar-t3" href="https://t3.codes" target="_blank" rel="noopener noreferrer">
           <span>T3 Code</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
@@ -703,8 +907,13 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span>내 AI한테 맞춤 방식 추천받기 (프롬프트 복사)</span>
         </button>
+        <a class="btn btn-star" href="https://github.com/HyunSeob/skills" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skills-hero">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>스킬 저장소 · Star</span>
+          <span class="star-count" data-star-count hidden></span>
+        </a>
         <a class="btn btn-secondary" href="https://t3.codes" target="_blank" rel="noopener noreferrer">
-          <span>T3 Code (오픈소스 · 무료 · Mac/Windows)</span>
+          <span>T3 Code (무료 오픈소스)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
       </div>
@@ -715,6 +924,7 @@
         <a class="jump-chip" href="#p3"><span class="jump-num">03</span> 만든 AI ≠ 검수 AI</a>
         <a class="jump-chip" href="#p4"><span class="jump-num">04</span> 병렬 서브에이전트</a>
         <a class="jump-chip" href="#p5"><span class="jump-num">05</span> 스킬로 자동화 (SKILL.md)</a>
+        <a class="jump-chip" href="#skills-repo"><span class="jump-num">★</span> 전체 스킬 저장소</a>
       </nav>
     </section>
 
@@ -946,6 +1156,7 @@
               <code>~/.agents/skills/codex-research/SKILL.md</code>
             </span>
             <div class="prompt-actions">
+              <a class="copy-btn" href="https://github.com/HyunSeob/skills/tree/main/skills/codex-research" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skills-p5">GitHub ↗</a>
               <button class="copy-btn" type="button" id="downloadSkillBtn">다운로드</button>
               <button class="copy-btn" type="button" data-copy-target="skill-md">전문 복사</button>
             </div>
@@ -1021,6 +1232,78 @@ codex exec -C "$research_cwd" \
       </article>
     </main>
 
+    <section class="skills-repo-card" id="skills-repo" aria-label="허드 AI 스킬 저장소">
+      <div class="skills-repo-head">
+        <div class="skills-repo-id">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>HyunSeob/skills</span>
+          <span class="skills-repo-badge">MIT · 오픈소스</span>
+        </div>
+        <a class="skills-star-chip" href="https://github.com/HyunSeob/skills" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skills-badge">
+          <svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46l-5.86 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+          <span>Star</span>
+          <span class="star-count" data-star-count hidden></span>
+        </a>
+      </div>
+
+      <h2>영상에서 쓰는 에이전트 스킬 모음</h2>
+      <p class="skills-repo-desc">
+        <code>codex-research</code> 말고도 허드 AI 영상에서 실제로 쓰는 Claude Code · Codex 스킬을 한곳에 계속 올리고 있습니다.
+        저장소에 <strong>★ Star</strong>를 눌러 두시면 새 스킬이 올라올 때 GitHub에서 바로 다시 찾아 <code>git pull</code>로 갱신해 쓸 수 있습니다.
+      </p>
+
+      <div class="skills-grid">
+        <a class="skill-item" href="https://github.com/HyunSeob/skills/tree/main/skills/codex-research" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skill-codex-research">
+          <div class="skill-item-top">
+            <span class="skill-item-name">codex-research</span>
+            <span class="skill-item-arrow">↗</span>
+          </div>
+          <span class="skill-item-desc">긴 조사 · 원인 분석을 별도 Codex로 격리 위임</span>
+        </a>
+        <a class="skill-item" href="https://github.com/HyunSeob/skills/tree/main/skills/overnight" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skill-overnight">
+          <div class="skill-item-top">
+            <span class="skill-item-name">overnight</span>
+            <span class="skill-item-arrow">↗</span>
+          </div>
+          <span class="skill-item-desc">자기 전 장시간 자율 작업 합의 · 실행 · 아침 브리핑</span>
+        </a>
+        <a class="skill-item" href="https://github.com/HyunSeob/skills/tree/main/skills/criteria-first" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skill-criteria-first">
+          <div class="skill-item-top">
+            <span class="skill-item-name">criteria-first</span>
+            <span class="skill-item-arrow">↗</span>
+          </div>
+          <span class="skill-item-desc">초면인 선택 앞에서 판단 기준 · 거절선 먼저 합의</span>
+        </a>
+        <a class="skill-item" href="https://github.com/HyunSeob/skills/tree/main/skills/mac-app-ax" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skill-mac-app-ax">
+          <div class="skill-item-top">
+            <span class="skill-item-name">mac-app-ax</span>
+            <span class="skill-item-arrow">↗</span>
+          </div>
+          <span class="skill-item-desc">맥 앱을 접근성 트리(AX)로 읽고 조작하는 헬퍼 생성</span>
+        </a>
+      </div>
+
+      <div class="skills-more-row">
+        <span>그 외 공개 스킬:</span>
+        <a class="skills-more-chip" href="https://github.com/HyunSeob/skills/tree/main/skills/himalaya" target="_blank" rel="noopener noreferrer">himalaya</a>
+        <a class="skills-more-chip" href="https://github.com/HyunSeob/skills/tree/main/skills/terminal-recording" target="_blank" rel="noopener noreferrer">terminal-recording</a>
+        <a class="skills-more-chip" href="https://github.com/HyunSeob/skills/tree/main/skills/keyword-research" target="_blank" rel="noopener noreferrer">keyword-research</a>
+        <a class="skills-more-chip" href="https://github.com/HyunSeob/skills/tree/main/skills/thumbnail-checks" target="_blank" rel="noopener noreferrer">thumbnail-checks</a>
+      </div>
+
+      <div class="skills-repo-actions">
+        <a class="btn btn-primary" href="https://github.com/HyunSeob/skills" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skills-card">
+          <svg class="star-svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46l-5.86 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/></svg>
+          <span>GitHub에서 Star 누르고 전체 스킬 보기</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button class="btn btn-secondary" type="button" id="copyCloneBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>git clone 명령어 복사</span>
+        </button>
+      </div>
+    </section>
+
     <section class="caution-grid" aria-label="주의할 점">
       <div class="mini-card">
         <h3>억지 역할 놀이 ≠ 실전 오케스트레이션</h3>
@@ -1042,6 +1325,7 @@ codex exec -C "$research_cwd" \
       <span>© HyunSeob · 허드 AI</span>
       <div class="footer-links">
         <a href="/">hyunseob.me</a>
+        <a href="https://github.com/HyunSeob/skills" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-skills-footer">GitHub (skills)</a>
         <a href="https://www.youtube.com/@heyhudai" target="_blank" rel="noopener noreferrer">YouTube (@heyhudai)</a>
         <a href="https://t3.codes" target="_blank" rel="noopener noreferrer">T3 Code</a>
       </div>
@@ -1148,6 +1432,65 @@ codex exec -C "$research_cwd" \
         a.remove();
         URL.revokeObjectURL(url);
         showToast('SKILL.md 다운로드를 시작했습니다');
+      });
+
+      document.getElementById('copyCloneBtn')?.addEventListener('click', () => {
+        copyText('git clone https://github.com/HyunSeob/skills.git');
+        showToast('git clone 복사됨 · 유용하셨다면 저장소에 ★ Star도 눌러 주세요!');
+      });
+
+      // Live GitHub star count (cached 10m in sessionStorage, silent fallback if rate-limited)
+      (() => {
+        const els = document.querySelectorAll('[data-star-count]');
+        if (!els.length) return;
+        const applyCount = (n) => {
+          if (typeof n !== 'number' || !Number.isFinite(n)) return;
+          const formatted = n.toLocaleString('en-US');
+          els.forEach((el) => {
+            el.textContent = formatted;
+            el.hidden = false;
+          });
+        };
+        const cacheKey = 'hyunseob-skills-stars-v1';
+        try {
+          const raw = sessionStorage.getItem(cacheKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Date.now() - parsed.ts < 600000) {
+              applyCount(parsed.count);
+              return;
+            }
+          }
+        } catch {}
+        fetch('https://api.github.com/repos/HyunSeob/skills', {
+          headers: { Accept: 'application/vnd.github+json' },
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && typeof data.stargazers_count === 'number') {
+              applyCount(data.stargazers_count);
+              try {
+                sessionStorage.setItem(cacheKey, JSON.stringify({ count: data.stargazers_count, ts: Date.now() }));
+              } catch {}
+            }
+          })
+          .catch(() => {});
+      })();
+
+      // Click tracking for skills links (reuses hyunseob.me D1 analytics)
+      document.querySelectorAll('[data-track-target]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-track-target');
+          const url = el.getAttribute('href') || '';
+          try {
+            fetch('/api/event', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ kind: 'click', target, url, ref: document.referrer || '' }),
+              keepalive: true,
+            }).catch(() => {});
+          } catch {}
+        });
       });
 
       // Lightweight pageview ping (reuses hyunseob.me D1 analytics)
