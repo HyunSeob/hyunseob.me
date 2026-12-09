@@ -393,6 +393,227 @@
       line-height: 1.5;
     }
 
+    /* Video Lite Embed Card */
+    .video-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--panel-shadow);
+      scroll-margin-top: 76px;
+      transition: border-color 180ms ease;
+    }
+    .video-card:hover { border-color: var(--panel-border-hover); }
+
+    .video-compact {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .video-card.playing .video-compact {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--code-border);
+    }
+
+    .video-thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #000;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .video-thumb-btn img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 220ms ease, filter 220ms ease;
+    }
+    .video-thumb-btn:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.9);
+    }
+    .video-play-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(9, 9, 11, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      transition: background 150ms ease, transform 150ms ease, border-color 150ms ease;
+    }
+    .video-thumb-btn:hover .video-play-badge {
+      background: #ff0033;
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .video-duration {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(9, 9, 11, 0.86);
+      color: #f4f4f5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .video-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .video-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .video-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    .video-meta-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .video-ext-link,
+    .video-close-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: 0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: color 140ms ease, background 140ms ease;
+    }
+    .video-ext-link:hover,
+    .video-close-btn:hover {
+      color: var(--text-primary);
+      background: var(--surface-3);
+    }
+    .video-close-btn[hidden] { display: none; }
+
+    .video-title {
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .chapter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .chapter-chip:hover,
+    .chapter-chip.active {
+      border-color: var(--orange-border);
+      background: var(--orange-soft);
+      color: var(--text-primary);
+    }
+    .chapter-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .video-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .video-jump-btn:hover {
+      border-color: var(--orange-border);
+      background: var(--orange-soft);
+      color: var(--text-primary);
+    }
+    .video-jump-btn .play-tri {
+      color: var(--orange);
+      font-size: 10px;
+    }
+
     /* Pattern Cards */
     .patterns {
       display: flex;
@@ -858,7 +1079,9 @@
       .topbar { padding: 8px 10px; gap: 8px; }
       .crumb-sep, .crumb-cur, .topbar-t3 { display: none; }
       .home-link { padding: 5px 6px; font-size: 13px; }
-      .card, .skills-repo-card { padding: 18px 16px; }
+      .card, .skills-repo-card, .video-card { padding: 18px 16px; }
+      .video-compact { grid-template-columns: 1fr; gap: 14px; }
+      .card-head { flex-wrap: wrap; gap: 10px; }
       .caution-grid, .skills-grid { grid-template-columns: 1fr; }
       .btn { width: 100%; }
       .ai-helper-card { padding: 16px; }
@@ -939,6 +1162,53 @@
       <button class="btn btn-secondary" type="button" id="copyAgentAllBtn2">추천 요청 프롬프트 복사</button>
     </div>
 
+    <section class="video-card" id="video-card" aria-label="허드 AI 시연 영상">
+      <div class="video-compact">
+        <div class="video-stage" id="videoStage">
+          <button class="video-thumb-btn" type="button" id="videoPlayBtn" data-play-start="0" aria-label="시연 영상 재생하기">
+            <img
+              src="https://i.ytimg.com/vi/DIOWx683NdU/maxresdefault.jpg"
+              alt="클로드·코덱스·제미나이 한 팀으로 굴리는 법 (feat. T3 Code) 썸네일"
+              width="1280"
+              height="720"
+              decoding="async"
+              onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DIOWx683NdU/hqdefault.jpg';"
+            />
+            <span class="video-play-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </span>
+            <span class="video-duration">13:30</span>
+          </button>
+        </div>
+
+        <div class="video-meta">
+          <div class="video-meta-top">
+            <span class="video-kicker">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              <span>실제 시연 영상 · 허드 AI</span>
+            </span>
+            <div class="video-meta-controls">
+              <button class="video-close-btn" type="button" id="videoCloseBtn" hidden>플레이어 닫기 ✕</button>
+              <a class="video-ext-link" href="https://youtu.be/DIOWx683NdU" target="_blank" rel="noopener noreferrer" data-track-target="orchestration-video-youtube">
+                <span>YouTube에서 보기 ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <h2 class="video-title">클로드 · 코덱스 · 제미나이 한 팀으로 굴리는 법 (feat. T3 Code)</h2>
+
+          <div class="chapter-chips" aria-label="영상 챕터 바로 재생">
+            <button class="chapter-chip" type="button" data-play-start="179"><span class="chapter-time">02:59</span> T3 Code</button>
+            <button class="chapter-chip" type="button" data-play-start="250"><span class="chapter-time">04:10</span> ① 모델 위임</button>
+            <button class="chapter-chip" type="button" data-play-start="355"><span class="chapter-time">05:55</span> ② 핸드오프</button>
+            <button class="chapter-chip" type="button" data-play-start="447"><span class="chapter-time">07:27</span> ③ 교차 검수</button>
+            <button class="chapter-chip" type="button" data-play-start="506"><span class="chapter-time">08:26</span> ④ 병렬 처리</button>
+            <button class="chapter-chip" type="button" data-play-start="564"><span class="chapter-time">09:24</span> ⑤ 스킬 자동화</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <main class="patterns">
       <!-- 01 -->
       <article class="card" id="p1">
@@ -951,6 +1221,7 @@
             </div>
             <h2>말귀 잘 알아듣는 AI로 작업 잘하는 AI 조종하기</h2>
           </div>
+          <button class="video-jump-btn" type="button" data-play-start="250" title="영상 04:10부터 시연 바로 보기"><span class="play-tri">▶</span> 04:10 시연</button>
         </div>
         <p class="card-summary">
           대화·의도 파악이 편한 주력 모델(예: 제미나이 네온, 클로드)과만 대화하고,
@@ -997,6 +1268,7 @@
             </div>
             <h2>프롬프트 먼저 다듬고, 모델별 새 스레드로 핸드오프하기</h2>
           </div>
+          <button class="video-jump-btn" type="button" data-play-start="355" title="영상 05:55부터 시연 바로 보기"><span class="play-tri">▶</span> 05:55 시연</button>
         </div>
         <p class="card-summary">
           처음부터 긴 프롬프트를 사람이 다 쓰지 않고 AI와 대화하며 작업용 프롬프트를 먼저 설계한 뒤(메타 프롬프팅),
@@ -1047,6 +1319,7 @@
             </div>
             <h2>만든 AI ≠ 검수 AI, 맥락 비운 교차 검수</h2>
           </div>
+          <button class="video-jump-btn" type="button" data-play-start="447" title="영상 07:27부터 시연 바로 보기"><span class="play-tri">▶</span> 07:27 시연</button>
         </div>
         <p class="card-summary">
           직접 작업한 에이전트에게 “잘 됐어?”라고 물으면 자기 작업을 합리화하며 후하게 답하는 경우가 많습니다.
@@ -1090,6 +1363,7 @@
             </div>
             <h2>겹치지 않는 수정 항목 병렬 서브에이전트 처리</h2>
           </div>
+          <button class="video-jump-btn" type="button" data-play-start="506" title="영상 08:26부터 시연 바로 보기"><span class="play-tri">▶</span> 08:26 시연</button>
         </div>
         <p class="card-summary">
           교차 검수 표처럼 수정할 항목이 여러 개 나왔을 때, 앞 작업이 끝나길 기다리지 않고
@@ -1132,6 +1406,7 @@
             </div>
             <h2>반복되는 오케스트레이션을 스킬(<code>codex-research</code>)로 고정하기</h2>
           </div>
+          <button class="video-jump-btn" type="button" data-play-start="564" title="영상 09:24부터 시연 바로 보기"><span class="play-tri">▶</span> 09:24 시연</button>
         </div>
         <p class="card-summary">
           방식 1~4처럼 매번 모델을 직접 지정하는 패턴이 반복된다면 아예 <code>SKILL.md</code>로 만들어 두면 됩니다.
@@ -1438,6 +1713,93 @@ codex exec -C "$research_cwd" \
         copyText('git clone https://github.com/HyunSeob/skills.git');
         showToast('git clone 복사됨 · 유용하셨다면 저장소에 ★ Star도 눌러 주세요!');
       });
+
+      // Lite YouTube embed (click-to-play + chapter jump)
+      (() => {
+        const VIDEO_ID = 'DIOWx683NdU';
+        const card = document.getElementById('video-card');
+        const stage = document.getElementById('videoStage');
+        const closeBtn = document.getElementById('videoCloseBtn');
+        if (!card || !stage || !closeBtn) return;
+
+        const thumbHtml = stage.innerHTML;
+        const chapterChips = card.querySelectorAll('.chapter-chip[data-play-start]');
+
+        function trackVideo(target, startSec) {
+          try {
+            fetch('/api/event', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({
+                kind: 'click',
+                target,
+                url: `https://youtu.be/${VIDEO_ID}${startSec ? `?t=${startSec}` : ''}`,
+                ref: document.referrer || '',
+              }),
+              keepalive: true,
+            }).catch(() => {});
+          } catch {}
+        }
+
+        function playAt(sec, shouldScroll) {
+          const start = Number.isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;
+          const params = new URLSearchParams({
+            autoplay: '1',
+            rel: '0',
+            modestbranding: '1',
+          });
+          if (start > 0) params.set('start', String(start));
+
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?${params.toString()}`;
+          iframe.title = '클로드 · 코덱스 · 제미나이 한 팀으로 굴리는 법 (feat. T3 Code)';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+          stage.innerHTML = '';
+          stage.appendChild(iframe);
+          card.classList.add('playing');
+          closeBtn.hidden = false;
+
+          chapterChips.forEach((chip) => {
+            chip.classList.toggle('active', Number(chip.getAttribute('data-play-start')) === start);
+          });
+
+          if (shouldScroll) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          trackVideo(start > 0 ? 'orchestration-video-chapter' : 'orchestration-video-play', start);
+        }
+
+        function closePlayer() {
+          stage.innerHTML = thumbHtml;
+          card.classList.remove('playing');
+          closeBtn.hidden = true;
+          chapterChips.forEach((chip) => chip.classList.remove('active'));
+          bindThumb();
+        }
+
+        function bindThumb() {
+          const playBtn = stage.querySelector('#videoPlayBtn');
+          if (playBtn) {
+            playBtn.addEventListener('click', () => playAt(0, false));
+          }
+        }
+
+        bindThumb();
+        closeBtn.addEventListener('click', closePlayer);
+
+        document.querySelectorAll('[data-play-start]').forEach((el) => {
+          if (el.id === 'videoPlayBtn') return;
+          el.addEventListener('click', () => {
+            const sec = Number(el.getAttribute('data-play-start') || 0);
+            const fromPatternCard = el.classList.contains('video-jump-btn');
+            playAt(sec, fromPatternCard);
+          });
+        });
+      })();
 
       // Live GitHub star count (cached 10m in sessionStorage, silent fallback if rate-limited)
       (() => {
