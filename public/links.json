@@ -3,116 +3,186 @@
     "name": "HyunSeob",
     "domain": "hyunseob.me",
     "bio": "NOT IDEAL, FYI",
-    "avatar": "https://avatars.githubusercontent.com/u/6940487?v=4",
-    "timezone": "Asia/Seoul",
-    "locationLabel": "SEOUL · KST"
+    "tagline": "NOT IDEAL, FYI",
+    "email": "mail@hyunseob.me",
+    "avatar": "https://avatars.githubusercontent.com/u/6940487?v=4"
   },
-  "groups": [
+  "socials": [
     {
-      "id": "channels",
-      "label": "CHANNELS",
-      "items": [
-        {
-          "title": "허드 AI",
-          "subtitle": "youtube.com/@heyhudai",
-          "url": "https://www.youtube.com/@heyhudai",
-          "icon": "youtube",
-          "accent": "#ef4444",
-          "shortcut": "1",
-          "keywords": ["youtube", "video", "허드", "허드 AI", "허드AI", "heyhudai", "유튜브"]
-        },
-        {
-          "title": "Instagram",
-          "subtitle": "@hey.hud.ai",
-          "url": "https://www.instagram.com/hey.hud.ai/",
-          "icon": "instagram",
-          "accent": "#ec4899",
-          "shortcut": "2",
-          "keywords": ["instagram", "ig", "hey.hud.ai", "인스타", "인스타그램"]
-        }
-      ]
+      "id": "youtube",
+      "label": { "ko": "허드 AI", "en": "Hud AI (YouTube)" },
+      "url": "https://www.youtube.com/@heyhudai",
+      "icon": "youtube",
+      "color": "#ef4444"
     },
     {
-      "id": "social",
-      "label": "SOCIAL & CODE",
-      "items": [
-        {
-          "title": "X (Twitter)",
-          "subtitle": "@HyunSeob_",
-          "url": "https://x.com/HyunSeob_",
-          "icon": "x",
-          "shortcut": "3",
-          "keywords": ["x", "twitter", "트위터", "hyunseob_"]
-        },
-        {
-          "title": "GitHub",
-          "subtitle": "github.com/HyunSeob",
-          "url": "https://github.com/HyunSeob",
-          "icon": "github",
-          "shortcut": "4",
-          "keywords": ["github", "code", "git", "깃허브", "hyunseob"]
-        },
-        {
-          "title": "LinkedIn",
-          "subtitle": "linkedin.com/in/hyunseoblee",
-          "url": "https://www.linkedin.com/in/hyunseoblee/",
-          "icon": "linkedin",
-          "accent": "#0a66c2",
-          "shortcut": "5",
-          "keywords": ["linkedin", "career", "링크드인", "resume"]
-        }
-      ]
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/HyunSeob",
+      "icon": "github"
     },
     {
-      "id": "work",
-      "label": "WORK & CONTACT",
-      "items": [
-        {
-          "title": "NOT IDEAL",
-          "subtitle": "notideal.fyi",
-          "url": "https://notideal.fyi",
-          "icon": "globe",
-          "accent": "var(--accent)",
-          "shortcut": "6",
-          "keywords": ["not ideal", "studio", "project", "fyi"]
-        },
-        {
-          "title": "Email",
-          "subtitle": "mail@hyunseob.me",
-          "copy": "mail@hyunseob.me",
-          "icon": "mail",
-          "shortcut": "C",
-          "keywords": ["email", "mail", "contact", "copy", "이메일", "메일"]
-        }
-      ]
+      "id": "x",
+      "label": "X",
+      "url": "https://x.com/HyunSeob_",
+      "icon": "x"
     },
     {
-      "id": "projects",
-      "label": "PROJECTS",
-      "items": [
-        {
-          "title": "Agent Wrapped 2026",
-          "subtitle": "22개 코딩 에이전트 연말 결산 · agentwrapped.pages.dev",
-          "url": "https://agentwrapped.pages.dev",
-          "image": "/icons/agent-wrapped.svg",
-          "shortcut": "8",
-          "keywords": ["agent wrapped", "wrapped", "coding agent", "claude code", "codex", "cursor", "antigravity", "에이전트", "연말 결산", "agentwrapped"]
-        }
-      ]
+      "id": "threads",
+      "label": "Threads",
+      "url": "https://www.threads.com/@hyunseob.lee",
+      "icon": "threads"
     },
     {
-      "id": "games",
-      "label": "GAMES",
-      "items": [
-        {
-          "title": "조선 스쿼드",
-          "subtitle": "조선 민화 로그라이크 오토배틀러",
-          "url": "https://notideal.fyi/joseonsquad/",
-          "image": "/icons/joseon-squad.png",
-          "shortcut": "7",
-          "keywords": ["joseon squad", "조선 스쿼드", "notideal.fyi/joseonsquad", "game", "게임", "autobattler", "오토배틀러", "roguelike", "로그라이크"]
-        }
-      ]
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hyunseoblee/",
+      "icon": "linkedin",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/hey.hud.ai/",
+      "icon": "instagram",
+      "color": "#ec4899"
+    }
+  ],
+  "channels": {
+    "youtube": {
+      "title": { "ko": "허드 AI", "en": "Hud AI" },
+      "handle": "@heyhudai",
+      "url": "https://www.youtube.com/@heyhudai",
+      "cta": { "ko": "구독", "en": "Subscribe" },
+      "fallbackTagline": "youtube.com/@heyhudai"
+    },
+    "x": {
+      "handle": "@HyunSeob_",
+      "url": "https://x.com/HyunSeob_",
+      "cta": "Follow",
+      "followers": null,
+      "bio": "x.com/HyunSeob_"
+    },
+    "threads": {
+      "handle": "@hyunseob.lee",
+      "url": "https://www.threads.com/@hyunseob.lee",
+      "cta": "Follow",
+      "followers": null,
+      "bio": "threads.com/@hyunseob.lee"
+    }
+  },
+  "tiles": [
+    {
+      "id": "iphone-cli",
+      "featured": true,
+      "size": "tall",
+      "tone": "blue",
+      "title": "iphone-cli",
+      "subtitle": "iOS · CLI & MCP",
+      "description": {
+        "ko": "실물 iPhone을 접근성 트리로 읽고 조작하는 CLI · MCP. XCUITest·Xcode 서명 불필요.",
+        "en": "Let AI agents read and operate real iPhones via the accessibility tree. No XCUITest or Xcode signing."
+      },
+      "url": "https://hyunseob.github.io/iphone-cli/",
+      "urlLabel": "hyunseob.github.io/iphone-cli",
+      "cta": "Site",
+      "secondaryUrl": "https://github.com/HyunSeob/iphone-cli",
+      "secondaryLabel": "GitHub",
+      "repo": "HyunSeob/iphone-cli",
+      "stars": 217,
+      "icon": "iphone"
+    },
+    {
+      "id": "droidpod",
+      "featured": true,
+      "size": "wide",
+      "tone": "emerald",
+      "title": "DroidPod",
+      "subtitle": "Android · Remote MCP",
+      "description": {
+        "ko": "공기계 Android를 원격 MCP 서버로. PC·루팅 없이 APK 하나로 앱과 알림을 직접 제어.",
+        "en": "Turn a spare Android phone into a remote MCP server. One APK — no PC, no root."
+      },
+      "url": "https://hyunseob.github.io/droidpod/",
+      "urlLabel": "hyunseob.github.io/droidpod",
+      "cta": "Site",
+      "secondaryUrl": "https://github.com/HyunSeob/droidpod",
+      "secondaryLabel": "GitHub",
+      "repo": "HyunSeob/droidpod",
+      "stars": 225,
+      "image": "/icons/droidpod.png"
+    },
+    {
+      "id": "kakaotalk-ax",
+      "featured": true,
+      "size": "compact",
+      "tone": "amber",
+      "title": "kakaotalk-ax",
+      "subtitle": {
+        "ko": "카카오톡 네이티브 CLI · MCP",
+        "en": "Native KakaoTalk CLI & MCP"
+      },
+      "url": "https://github.com/HyunSeob/kakaotalk-ax",
+      "repo": "HyunSeob/kakaotalk-ax",
+      "stars": 69,
+      "icon": "kakao"
+    },
+    {
+      "id": "skills",
+      "featured": true,
+      "size": "compact",
+      "tone": "orange",
+      "title": "skills",
+      "subtitle": {
+        "ko": "에이전트 스킬 모음",
+        "en": "AI agent skills"
+      },
+      "url": "https://github.com/HyunSeob/skills",
+      "repo": "HyunSeob/skills",
+      "stars": 28,
+      "icon": "sparkles"
+    },
+    {
+      "id": "agent-wrapped",
+      "featured": true,
+      "size": "compact",
+      "tone": "dark",
+      "visual": "wrapped-bars",
+      "title": "Agent Wrapped",
+      "subtitle": {
+        "ko": "22개 에이전트 결산",
+        "en": "2026 across 22 coding agents"
+      },
+      "url": "https://agentwrapped.pages.dev",
+      "image": "/icons/agent-wrapped.svg"
+    },
+    {
+      "id": "joseon-squad",
+      "featured": true,
+      "size": "wide",
+      "tone": "gold",
+      "title": { "ko": "조선 스쿼드", "en": "Joseon Squad" },
+      "subtitle": {
+        "ko": "조선 민화 로그라이크 오토배틀러",
+        "en": "Joseon folk-art roguelike autobattler"
+      },
+      "meta": "iOS · Android",
+      "badge": { "ko": "대만 차트 5위", "en": "TW Chart #5" },
+      "cta": "Play",
+      "url": "https://notideal.fyi/joseonsquad/",
+      "image": "/icons/joseon-squad.png"
+    },
+    {
+      "id": "not-ideal",
+      "featured": true,
+      "slot": "rail",
+      "size": "compact",
+      "slim": true,
+      "tone": "neutral",
+      "title": "NOT IDEAL",
+      "subtitle": "notideal.fyi",
+      "url": "https://notideal.fyi",
+      "icon": "globe"
     }
   ]
 }
