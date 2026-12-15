@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,10 +24,15 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script>
     (() => {
-      const saved = localStorage.getItem('hyunseob-theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let saved = null;
+      try {
+        const raw = localStorage.getItem('hyunseob-theme');
+        if (raw === 'dark' || raw === 'light') saved = raw;
+      } catch {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const theme = saved || (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme-mode', saved ? 'manual' : 'system');
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = theme === 'dark' ? '#0f1014' : '#f5f4ef';
     })();
@@ -52,6 +57,7 @@
 
     :root,
     [data-theme="dark"] {
+      color-scheme: dark;
       --bg: #0f1014;
       --rail-bg: #181a20;
       --tile-bg: #181a20;
@@ -151,6 +157,7 @@
     }
 
     [data-theme="light"] {
+      color-scheme: light;
       --bg: #f5f4ef;
       --rail-bg: #ffffff;
       --tile-bg: #ffffff;
@@ -1024,13 +1031,28 @@
     const archiveSec = document.getElementById('archive-sec');
     const archiveList = document.getElementById('archive-list');
 
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+    function safeRemoveStorage(key) {
+      try { localStorage.removeItem(key); } catch {}
+    }
+
+    function getPreferredLang() {
+      const first = (Array.isArray(navigator.languages) && navigator.languages[0]) || navigator.language || 'ko';
+      return String(first).toLowerCase().startsWith('ko') ? 'ko' : 'en';
+    }
+    function getSavedLang() {
+      const saved = safeGetStorage('hyunseob-lang');
+      return saved === 'ko' || saved === 'en' ? saved : null;
+    }
+
     let siteData = null;
     let liveStats = null;
-    let lang = (() => {
-      const saved = localStorage.getItem('hyunseob-lang');
-      if (saved === 'ko' || saved === 'en') return saved;
-      return (navigator.language || 'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en';
-    })();
+    let lang = getSavedLang() || getPreferredLang();
 
     function t(val) {
       if (val == null) return '';
@@ -1038,20 +1060,57 @@
       return String(val);
     }
 
+    const themeMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function getSystemTheme() {
+      return themeMql && themeMql.matches ? 'dark' : 'light';
+    }
+    function getSavedTheme() {
+      const saved = safeGetStorage('hyunseob-theme');
+      return saved === 'dark' || saved === 'light' ? saved : null;
+    }
+
+    function syncThemeUI() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      const isSystem = root.getAttribute('data-theme-mode') !== 'manual';
+      sunEl.style.display = dark ? 'block' : 'none';
+      moonEl.style.display = dark ? 'none' : 'block';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = dark ? '#0f1014' : '#f5f4ef';
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        const label = lang === 'ko'
+          ? (isSystem ? '테마 전환 · 시스템 설정 따름 (T)' : '테마 전환 (T)')
+          : (isSystem ? 'Toggle theme · Following system (T)' : 'Toggle theme (T)');
+        themeBtn.title = label;
+        themeBtn.setAttribute('aria-label', label);
+      }
+    }
+
+    function applyTheme(theme, isManual) {
+      root.setAttribute('data-theme', theme);
+      root.setAttribute('data-theme-mode', isManual ? 'manual' : 'system');
+      syncThemeUI();
+    }
+
     function syncLangUI() {
       document.documentElement.lang = lang;
       if (langBtn) {
+        const label = lang === 'ko' ? 'Switch to English (L)' : '한국어로 전환 (L)';
         langBtn.textContent = lang === 'ko' ? 'EN' : 'KO';
-        langBtn.title = lang === 'ko' ? 'Switch to English (L)' : '한국어로 전환 (L)';
+        langBtn.title = label;
+        langBtn.setAttribute('aria-label', label);
       }
-      const themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) themeBtn.title = lang === 'ko' ? '테마 전환 (T)' : 'Toggle theme (T)';
+      syncThemeUI();
     }
     syncLangUI();
 
     function toggleLang() {
       lang = lang === 'ko' ? 'en' : 'ko';
-      localStorage.setItem('hyunseob-lang', lang);
+      if (lang === getPreferredLang()) {
+        safeRemoveStorage('hyunseob-lang');
+      } else {
+        safeSetStorage('hyunseob-lang', lang);
+      }
       syncLangUI();
       if (siteData) {
         renderProfile(siteData);
@@ -1060,22 +1119,56 @@
     }
     if (langBtn) langBtn.addEventListener('click', toggleLang);
 
-    function syncThemeUI() {
-      const dark = root.getAttribute('data-theme') === 'dark';
-      sunEl.style.display = dark ? 'block' : 'none';
-      moonEl.style.display = dark ? 'none' : 'block';
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = dark ? '#0f1014' : '#f5f4ef';
-    }
-    syncThemeUI();
-
     function toggleTheme() {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('hyunseob-theme', next);
-      syncThemeUI();
+      if (next === getSystemTheme()) {
+        safeRemoveStorage('hyunseob-theme');
+        applyTheme(next, false);
+      } else {
+        safeSetStorage('hyunseob-theme', next);
+        applyTheme(next, true);
+      }
     }
     document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+    function handleSystemThemeChange(e) {
+      if (getSavedTheme()) return;
+      applyTheme(e.matches ? 'dark' : 'light', false);
+    }
+    if (themeMql) {
+      if (themeMql.addEventListener) themeMql.addEventListener('change', handleSystemThemeChange);
+      else if (themeMql.addListener) themeMql.addListener(handleSystemThemeChange);
+    }
+
+    window.addEventListener('languagechange', () => {
+      if (getSavedLang()) return;
+      const next = getPreferredLang();
+      if (next === lang) return;
+      lang = next;
+      syncLangUI();
+      if (siteData) {
+        renderProfile(siteData);
+        renderGrid();
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'hyunseob-theme' || e.key === null) {
+        const saved = getSavedTheme();
+        applyTheme(saved || getSystemTheme(), Boolean(saved));
+      }
+      if (e.key === 'hyunseob-lang' || e.key === null) {
+        const next = getSavedLang() || getPreferredLang();
+        if (next !== lang) {
+          lang = next;
+          syncLangUI();
+          if (siteData) {
+            renderProfile(siteData);
+            renderGrid();
+          }
+        }
+      }
+    });
     document.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target && e.target.tagName) || '';
@@ -1654,7 +1747,8 @@
         renderGrid();
       })
       .catch(() => {
-        gridEl.innerHTML = '<div class="tile tone-neutral" style="grid-column:1/-1">링크 데이터를 불러오지 못했습니다.</div>';
+        const msg = lang === 'en' ? 'Failed to load links.' : '링크 데이터를 불러오지 못했습니다.';
+        gridEl.innerHTML = `<div class="tile tone-neutral" style="grid-column:1/-1">${msg}</div>`;
       });
 
     function patchLiveStats() {

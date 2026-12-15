@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,10 +16,15 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script>
     (() => {
-      const saved = localStorage.getItem('hyunseob-theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let saved = null;
+      try {
+        const raw = localStorage.getItem('hyunseob-theme');
+        if (raw === 'dark' || raw === 'light') saved = raw;
+      } catch {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const theme = saved || (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme-mode', saved ? 'manual' : 'system');
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = theme === 'dark' ? '#09090b' : '#f4f4f6';
     })();
@@ -29,6 +34,7 @@
 
     :root,
     [data-theme="dark"] {
+      color-scheme: dark;
       --bg: #09090b;
       --dot-color: rgba(255, 255, 255, 0.045);
       --bg-glow: radial-gradient(ellipse 68% 42% at 50% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 72%);
@@ -62,6 +68,7 @@
     }
 
     [data-theme="light"] {
+      color-scheme: light;
       --bg: #f4f4f6;
       --dot-color: rgba(24, 24, 27, 0.055);
       --bg-glow: radial-gradient(ellipse 68% 42% at 50% 0%, rgba(79, 70, 229, 0.09) 0%, transparent 72%);
@@ -1775,6 +1782,21 @@ codex exec -C "$research_cwd" \
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
 
+      const themeMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function getSavedTheme() {
+        try {
+          const raw = localStorage.getItem('hyunseob-theme');
+          return raw === 'dark' || raw === 'light' ? raw : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function getSystemTheme() {
+        return themeMql && themeMql.matches ? 'dark' : 'light';
+      }
+
       function renderThemeIcon(theme) {
         if (theme === 'dark') {
           themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
@@ -1783,18 +1805,45 @@ codex exec -C "$research_cwd" \
         }
       }
 
-      function setTheme(theme) {
+      function applyTheme(theme, isManual) {
         root.setAttribute('data-theme', theme);
-        localStorage.setItem('hyunseob-theme', theme);
+        root.setAttribute('data-theme-mode', isManual ? 'manual' : 'system');
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.content = theme === 'dark' ? '#09090b' : '#f4f4f6';
         renderThemeIcon(theme);
+        if (themeBtn) {
+          const label = isManual ? '라이트/다크 모드 전환' : '라이트/다크 모드 전환 · 시스템 설정 따름';
+          themeBtn.title = label;
+          themeBtn.setAttribute('aria-label', label);
+        }
       }
 
-      renderThemeIcon(root.getAttribute('data-theme') || 'dark');
+      applyTheme(root.getAttribute('data-theme') || getSystemTheme(), root.getAttribute('data-theme-mode') === 'manual');
       themeBtn.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        setTheme(next);
+        if (next === getSystemTheme()) {
+          try { localStorage.removeItem('hyunseob-theme'); } catch {}
+          applyTheme(next, false);
+        } else {
+          try { localStorage.setItem('hyunseob-theme', next); } catch {}
+          applyTheme(next, true);
+        }
+      });
+
+      function handleSystemThemeChange(e) {
+        if (getSavedTheme()) return;
+        applyTheme(e.matches ? 'dark' : 'light', false);
+      }
+      if (themeMql) {
+        if (themeMql.addEventListener) themeMql.addEventListener('change', handleSystemThemeChange);
+        else if (themeMql.addListener) themeMql.addListener(handleSystemThemeChange);
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'hyunseob-theme' || e.key === null) {
+          const saved = getSavedTheme();
+          applyTheme(saved || getSystemTheme(), Boolean(saved));
+        }
       });
 
       function showToast(msg) {
