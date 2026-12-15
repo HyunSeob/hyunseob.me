@@ -171,7 +171,8 @@ export default {
       const now = Date.now();
       const at = new Date(now).toISOString();
       const date = kstDate(now);
-      const target = kind === "click" && typeof body.target === "string" ? body.target.trim().slice(0, 100) : null;
+      const rawTarget = typeof body.target === "string" ? body.target.trim().slice(0, 100) : "";
+      const target = rawTarget || null;
       const targetUrl = kind === "click" && typeof body.url === "string" ? body.url.trim().slice(0, 300) : null;
       const refHost = normalizeRef(body.ref);
       const country = req.cf && typeof req.cf.country === "string" ? req.cf.country : null;
