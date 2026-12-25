@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 해외 게임 광고 24편 제작 워크플로 — hyunseob.me</title>
+  <meta name="description" content="허드 AI 영상에서 시연한 Claude Opus 5.6 + Higgsfield Muse Video 2 + ego-browser 기반 AI 해외 게임 광고 24편 제작·편집·집행 전체 파이프라인과 프롬프트, LTV 손익 계산기." />
+  <meta name="theme-color" content="#09090b" />
+  <meta property="og:title" content="AI 해외 게임 광고 24편 제작 워크플로 — 허드 AI" />
+  <meta property="og:description" content="현지 광고 조사부터 Muse Video 2 웹 테스트, MCP 병렬 대량 생성, 자동 편집·검수, X 광고 집행과 LTV 손익 계산기까지 한눈에 정리했습니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hyunseob.me/ai-ads" />
+  <meta property="og:image" content="https://hyunseob.me/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/6940487?v=4" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script>
+    (() => {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem('hyunseob-theme');
+        if (raw === 'dark' || raw === 'light') saved = raw;
+      } catch {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme-mode', saved ? 'manual' : 'system');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === 'dark' ? '#09090b' : '#f4f4f6';
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090b;
+      --dot-color: rgba(255, 255, 255, 0.045);
+      --bg-glow: radial-gradient(ellipse 68% 42% at 50% 0%, rgba(253, 82, 20, 0.13) 0%, transparent 72%);
+      --panel-bg: rgba(17, 17, 21, 0.88);
+      --panel-solid: #111115;
+      --panel-border: rgba(255, 255, 255, 0.10);
+      --panel-border-hover: rgba(255, 255, 255, 0.18);
+      --panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --divider: rgba(255, 255, 255, 0.08);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --surface-2: rgba(255, 255, 255, 0.04);
+      --surface-3: rgba(255, 255, 255, 0.07);
+      --code-bg: #0c0c10;
+      --code-border: rgba(255, 255, 255, 0.09);
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.14);
+      --accent-border: rgba(129, 140, 248, 0.32);
+      --orange: #fd5214;
+      --orange-soft: rgba(253, 82, 20, 0.14);
+      --orange-border: rgba(253, 82, 20, 0.32);
+      --green: #4ade80;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(34, 197, 94, 0.34);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --red-border: rgba(248, 113, 113, 0.34);
+      --btn-primary-bg: #f4f4f5;
+      --btn-primary-fg: #09090b;
+      --btn-primary-hover: #ffffff;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f4f6;
+      --dot-color: rgba(24, 24, 27, 0.055);
+      --bg-glow: radial-gradient(ellipse 68% 42% at 50% 0%, rgba(253, 82, 20, 0.09) 0%, transparent 72%);
+      --panel-bg: rgba(255, 255, 255, 0.94);
+      --panel-solid: #ffffff;
+      --panel-border: rgba(24, 24, 27, 0.10);
+      --panel-border-hover: rgba(24, 24, 27, 0.20);
+      --panel-shadow: 0 18px 44px rgba(24, 24, 27, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --divider: rgba(24, 24, 27, 0.08);
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --surface-2: #f4f4f6;
+      --surface-3: #e8e8ee;
+      --code-bg: #f8f8fa;
+      --code-border: rgba(24, 24, 27, 0.09);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.09);
+      --accent-border: rgba(79, 70, 229, 0.24);
+      --orange: #e6460e;
+      --orange-soft: rgba(253, 82, 20, 0.09);
+      --orange-border: rgba(253, 82, 20, 0.26);
+      --green: #15803d;
+      --green-soft: rgba(22, 163, 74, 0.10);
+      --green-border: rgba(22, 163, 74, 0.28);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.09);
+      --red-border: rgba(220, 38, 38, 0.26);
+      --btn-primary-bg: #18181b;
+      --btn-primary-fg: #ffffff;
+      --btn-primary-hover: #27272a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        var(--bg-glow),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 720px, 24px 24px;
+      background-repeat: no-repeat, repeat;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-3);
+      color: var(--text-primary);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 20px 88px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 32px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 5px 9px;
+      border-radius: 8px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .home-link:hover { background: var(--surface-3); color: var(--text-primary); }
+
+    .crumb-sep { color: var(--text-muted); font-size: 13px; opacity: 0.6; }
+    .crumb-cur {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .icon-btn:hover { background: var(--surface-3); color: var(--text-primary); border-color: var(--panel-border-hover); }
+    .icon-btn.square { width: 32px; padding: 0; }
+    .icon-btn.promo-pill {
+      border-color: var(--orange-border);
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-weight: 700;
+    }
+    .icon-btn.promo-pill:hover {
+      border-color: var(--orange);
+      color: var(--text-primary);
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 24px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4.6vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 660px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 650;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 120ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+    .btn-primary:hover { background: var(--btn-primary-hover); }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(253, 82, 20, 0.28);
+    }
+    .btn-orange:hover { filter: brightness(1.07); }
+
+    .btn-secondary {
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      border-color: var(--panel-border);
+    }
+    .btn-secondary:hover { border-color: var(--panel-border-hover); background: var(--surface-3); }
+
+    /* Jump Nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 18px;
+      border-top: 1px solid var(--divider);
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+    }
+    .jump-chip:hover {
+      border-color: var(--orange-border);
+      color: var(--text-primary);
+      background: var(--orange-soft);
+    }
+    .jump-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    /* Promo Banner Card */
+    .promo-card {
+      background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, var(--orange-soft) 0%, transparent 72%),
+        var(--panel-bg);
+      border: 1px solid var(--orange-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--panel-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .promo-text { flex: 1 1 400px; }
+    .promo-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 750;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .promo-title {
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+    .promo-desc {
+      font-size: 13.2px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .promo-desc strong { color: var(--text-primary); }
+
+    /* Video Lite Embed + PiP */
+    .video-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--panel-shadow);
+      scroll-margin-top: 76px;
+      transition: border-color 180ms ease;
+    }
+    .video-card:hover { border-color: var(--panel-border-hover); }
+
+    .video-compact {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .video-card.playing .video-compact { grid-template-columns: 1fr; gap: 14px; }
+
+    .video-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px dashed transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-card.pip-active .video-slot { background: var(--code-bg); border-color: var(--panel-border); }
+    .video-slot-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      padding: 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .video-card.pip-active .video-slot-placeholder { display: flex; }
+    .video-dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-solid);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .video-dock-btn:hover { border-color: var(--orange-border); background: var(--orange-soft); }
+
+    .video-shell {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--code-border);
+    }
+    .video-shell.is-pip {
+      position: fixed;
+      inset: auto 20px 20px auto;
+      width: 400px;
+      max-width: calc(100% - 24px);
+      z-index: 90;
+      border-radius: 13px;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border-hover);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    .video-shell.is-pip.pip-lg { width: 580px; max-width: calc(100% - 32px); }
+
+    .video-pip-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px 7px 12px;
+      background: var(--panel-solid);
+      border-bottom: 1px solid var(--divider);
+      font-size: 12px;
+    }
+    .video-shell.is-pip .video-pip-bar { display: flex; }
+    .video-pip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      color: var(--text-primary);
+      font-weight: 650;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .video-pip-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--orange); flex-shrink: 0; }
+    .video-pip-actions { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .pip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .pip-btn:hover { background: var(--surface-3); color: var(--text-primary); }
+
+    .video-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .video-thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #000;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .video-thumb-btn img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 220ms ease, filter 220ms ease;
+    }
+    .video-thumb-btn:hover img { transform: scale(1.03); filter: brightness(0.9); }
+    .video-play-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(9, 9, 11, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      transition: background 150ms ease, transform 150ms ease;
+    }
+    .video-thumb-btn:hover .video-play-badge { background: #ff0033; transform: translate(-50%, -50%) scale(1.06); }
+    .video-duration {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(9, 9, 11, 0.86);
+      color: #f4f4f5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .video-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .video-meta { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+    .video-meta-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .video-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--orange); }
+    .video-meta-controls { display: inline-flex; align-items: center; gap: 8px; }
+    .video-ext-link, .video-close-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: 0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .video-ext-link:hover, .video-close-btn:hover { color: var(--text-primary); background: var(--surface-3); }
+    .video-close-btn[hidden] { display: none; }
+    .video-title { font-size: 16px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.35; color: var(--text-primary); word-break: keep-all; }
+    .chapter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .chapter-chip:hover, .chapter-chip.active { border-color: var(--orange-border); background: var(--orange-soft); color: var(--text-primary); }
+    .chapter-time { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 11px; font-weight: 700; color: var(--orange); }
+
+    .video-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .video-jump-btn:hover { border-color: var(--orange-border); background: var(--orange-soft); color: var(--text-primary); }
+    .video-jump-btn .play-tri { color: var(--orange); font-size: 10px; }
+
+    /* Cards */
+    .patterns { display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--panel-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      scroll-margin-top: 76px;
+      transition: border-color 180ms ease;
+    }
+    .card:hover { border-color: var(--panel-border-hover); }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
+    .step-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--orange);
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--panel-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .card-summary {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.62;
+      word-break: keep-all;
+    }
+
+    /* Tool Stack Grid */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tool-box {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tool-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .tool-name {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+    .tool-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* Flow */
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .flow-node {
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .flow-node.hi {
+      border-color: var(--orange-border);
+      color: var(--orange);
+      background: var(--orange-soft);
+    }
+    .flow-arrow { color: var(--text-muted); font-size: 12px; user-select: none; }
+
+    /* Prompt Box */
+    .prompt-block {
+      border: 1px solid var(--code-border);
+      border-radius: 12px;
+      background: var(--code-bg);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .prompt-block:last-child { margin-bottom: 0; }
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px 9px 14px;
+      border-bottom: 1px solid var(--divider);
+      background: var(--surface-2);
+    }
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-solid);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .copy-btn:hover { border-color: var(--orange-border); background: var(--orange-soft); }
+    .copy-btn.copied { border-color: var(--green-border); background: var(--green-soft); color: var(--green); }
+
+    .prompt-pre {
+      padding: 14px 16px;
+      font-family: "Pretendard Variable", "Pretendard", ui-sans-serif, system-ui, sans-serif;
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-x: auto;
+    }
+    .prompt-pre.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.6px;
+      line-height: 1.62;
+    }
+
+    .meta-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-left: 2.5px solid var(--accent);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .meta-note.warn { border-left-color: var(--orange); }
+    .meta-note strong { color: var(--text-primary); }
+
+    /* Collapsible */
+    details.example-details {
+      margin-top: 12px;
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    details.example-details summary {
+      padding: 10px 14px;
+      font-size: 12.8px;
+      font-weight: 650;
+      color: var(--text-secondary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.example-details summary::-webkit-details-marker { display: none; }
+    details.example-details summary:hover { color: var(--text-primary); }
+    details.example-details summary::after { content: "열기 ▾"; font-size: 11.5px; color: var(--text-muted); }
+    details.example-details[open] summary::after { content: "접기 ▴"; }
+    details.example-details .example-body {
+      padding: 13px 15px;
+      border-top: 1px solid var(--divider);
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      line-height: 1.62;
+      background: var(--code-bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric-box {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+    }
+    .metric-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-val {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-val.hi { color: var(--orange); }
+    .metric-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; line-height: 1.35; }
+
+    /* Interactive LTV Calculator */
+    .calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12.2px;
+      font-weight: 650;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--orange-border);
+      background: var(--orange-soft);
+      color: var(--text-primary);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .calc-field {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .calc-field-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .calc-field label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+    .calc-num-input {
+      width: 92px;
+      text-align: right;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-solid);
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .calc-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+    .calc-hint { font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
+
+    .calc-result {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+    }
+    .calc-out-box { display: flex; flex-direction: column; gap: 3px; }
+    .calc-out-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .calc-out-val {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .calc-out-val.profit { color: var(--green); }
+    .calc-out-val.loss { color: var(--red); }
+    .calc-verdict {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1.5;
+      border: 1px solid var(--panel-border);
+      background: var(--code-bg);
+    }
+    .calc-verdict.profit { border-color: var(--green-border); background: var(--green-soft); color: var(--green); }
+    .calc-verdict.loss { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-primary);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 650;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+      z-index: 120;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 14px 14px 72px; }
+      .video-compact { grid-template-columns: 1fr; }
+      .tool-grid, .calc-grid, .calc-result { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card { padding: 18px; }
+      .card-head { flex-direction: column; gap: 10px; }
+      .video-shell.is-pip { width: calc(100% - 20px); right: 10px; bottom: 10px; }
+      .topbar-hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-left">
+        <a class="home-link" href="/">
+          <span>hyunseob.me</span>
+        </a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-cur">ai-ads</span>
+      </div>
+      <div class="topbar-right">
+        <a class="icon-btn promo-pill" href="https://hyunseob.me/higgsfield" target="_blank" rel="noopener noreferrer" data-track-target="ai-ads-higgsfield-topbar">
+          <span>Higgsfield 7일 무료 ↗</span>
+        </a>
+        <a class="icon-btn topbar-hide-sm" href="https://youtu.be/mwaTaIaZJWY" target="_blank" rel="noopener noreferrer" data-track-target="ai-ads-youtube-topbar">
+          <span>YouTube ↗</span>
+        </a>
+        <button class="icon-btn square" id="themeBtn" type="button" aria-label="테마 전환" title="라이트/다크 모드 전환">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">허드 AI · AI 해외 게임 광고 워크플로</div>
+      <h1>하루 만에 AI 게임 광고 24편 만들고<br />해외 마케팅 돌린 전체 파이프라인</h1>
+      <p>
+        Claude Opus 5.6과 Higgsfield Muse Video 2, ego-browser를 묶어
+        현지 게임 광고 209건 조사부터 웹 테스트, MCP 병렬 대량 생성, 코드 기반 자동 편집·검수,
+        X 광고 실전 집행과 LTV 손익 계산까지 그대로 따라 할 수 있게 정리했습니다.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" id="copyFullWorkflowBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>내 게임·앱에 워크플로 바로 적용하기 (프롬프트 복사)</span>
+        </button>
+        <a class="btn btn-orange" href="https://hyunseob.me/higgsfield" target="_blank" rel="noopener noreferrer" data-track-target="ai-ads-higgsfield-hero">
+          <span>Higgsfield 7일 무료 혜택 ↗</span>
+        </a>
+        <a class="btn btn-secondary" href="https://apps.apple.com/kr/app/id6840575853" target="_blank" rel="noopener noreferrer" data-track-target="ai-ads-joseon-squad">
+          <span>조선 스쿼드 App Store ↗</span>
+        </a>
+      </div>
+
+      <nav class="jump-nav" aria-label="워크플로 단계 바로가기">
+        <a class="jump-chip" href="#s1"><span class="jump-num">01</span> 툴 조합 &amp; MCP 세팅</a>
+        <a class="jump-chip" href="#s2"><span class="jump-num">02</span> 현지 광고 209건 조사</a>
+        <a class="jump-chip" href="#s3"><span class="jump-num">03</span> 웹 테스트 → 대량 생성</a>
+        <a class="jump-chip" href="#s4"><span class="jump-num">04</span> 자동 편집 &amp; 웹 검수</a>
+        <a class="jump-chip" href="#s5"><span class="jump-num">05</span> X 광고 집행 &amp; 결과</a>
+        <a class="jump-chip" href="#calc"><span class="jump-num">★</span> LTV 손익 계산기</a>
+      </nav>
+    </section>
+
+    <section class="promo-card" aria-label="힉스필드 7일 무료 혜택">
+      <div class="promo-text">
+        <span class="promo-kicker">HIGGSFIELD 전용 프로모션 (제작 지원)</span>
+        <div class="promo-title">전용 링크 신규 가입 + 유료 플랜 구독 시, Muse Video 2 · Muse Image 2 7일 무제한</div>
+        <div class="promo-desc">
+          모든 유료 플랜에서 <strong>동시 실행 · 배치 · 스로틀링 제한 없이 7일간 무료</strong>로 사용할 수 있습니다.
+          반드시 아래 전용 링크로 신규 가입하셔야 혜택이 적용되며, <strong>웹 생성 기준 혜택</strong>입니다 (MCP/CLI 호출 시 플랜 크레딧 차감).
+        </div>
+      </div>
+      <a class="btn btn-orange" href="https://hyunseob.me/higgsfield" target="_blank" rel="noopener noreferrer" data-track-target="ai-ads-higgsfield-banner">전용 링크 확인하기 ↗</a>
+    </section>
+
+    <section class="video-card" id="video-card" aria-label="허드 AI 본편 영상">
+      <div class="video-compact">
+        <div class="video-slot" id="videoSlot">
+          <div class="video-slot-placeholder">
+            <span>미니 플레이어(PiP)로 재생 중입니다</span>
+            <button class="video-dock-btn" type="button" id="videoDockInlineBtn">여기로 크게 가져오기</button>
+          </div>
+          <div class="video-shell" id="videoShell">
+            <div class="video-pip-bar">
+              <span class="video-pip-label">
+                <span class="video-pip-dot" aria-hidden="true"></span>
+                <span id="videoPipTitle">실전 시연 영상</span>
+              </span>
+              <div class="video-pip-actions">
+                <button class="pip-btn" type="button" id="pipSizeBtn" title="미니 플레이어 크기 전환">크게</button>
+                <button class="pip-btn" type="button" id="pipReturnBtn" title="상단 플레이어 위치로 이동">↑ 본문</button>
+                <button class="pip-btn" type="button" id="pipCloseBtn" aria-label="닫기" title="닫기">✕</button>
+              </div>
+            </div>
+            <div class="video-stage" id="videoStage">
+              <button class="video-thumb-btn" type="button" id="videoPlayBtn" data-play-start="0" aria-label="본편 영상 재생하기">
+                <img
+                  src="https://i.ytimg.com/vi/mwaTaIaZJWY/maxresdefault.jpg"
+                  alt="AI로 게임 광고 24편 만들어서 돌려봤습니다 썸네일"
+                  width="1280"
+                  height="720"
+                  decoding="async"
+                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mwaTaIaZJWY/hqdefault.jpg';"
+                />
+                <span class="video-play-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                </span>
+                <span class="video-duration">12:01</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-meta">
+          <div class="video-meta-top">
+            <span class="video-kicker">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              <span>실전 영상 · 허드 AI</span>
+            </span>
+            <div class="video-meta-controls">
+              <button class="video-close-btn" type="button" id="videoCloseBtn" hidden>플레이어 닫기 ✕</button>
+              <a class="video-ext-link" href="https://youtu.be/mwaTaIaZJWY" target="_blank" rel="noopener noreferrer" data-track-target="ai-ads-video-youtube">
+                <span>YouTube에서 보기 ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <h2 class="video-title">AI로 게임 광고 24편 만들어서 돌려봤습니다 (실제 다운로드 수 공개)</h2>
+
+          <div class="chapter-chips" aria-label="영상 챕터 바로 재생">
+            <button class="chapter-chip" type="button" data-play-start="102"><span class="chapter-time">01:42</span> 역할 분담</button>
+            <button class="chapter-chip" type="button" data-play-start="152"><span class="chapter-time">02:32</span> 완성 AI 광고</button>
+            <button class="chapter-chip" type="button" data-play-start="204"><span class="chapter-time">03:24</span> 웹 따라 하기</button>
+            <button class="chapter-chip" type="button" data-play-start="240"><span class="chapter-time">04:00</span> MCP 연결</button>
+            <button class="chapter-chip" type="button" data-play-start="271"><span class="chapter-time">04:31</span> 209건 조사</button>
+            <button class="chapter-chip" type="button" data-play-start="301"><span class="chapter-time">05:01</span> 9편 동시 생성</button>
+            <button class="chapter-chip" type="button" data-play-start="326"><span class="chapter-time">05:26</span> 자동 편집·검수</button>
+            <button class="chapter-chip" type="button" data-play-start="500"><span class="chapter-time">08:20</span> 최종 손익</button>
+            <button class="chapter-chip" type="button" data-play-start="549"><span class="chapter-time">09:09</span> LTV 공식</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="patterns">
+      <!-- STEP 01 -->
+      <article class="card" id="s1">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">STEP 01</span>
+              <span class="tag">툴 조합</span>
+              <span class="tag">MCP 원클릭 연결</span>
+            </div>
+            <h2>툴 3가지 역할 분담 &amp; Claude Code에 Higgsfield 연결</h2>
+          </div>
+          <button class="video-jump-btn" type="button" data-play-start="240" title="영상 04:00부터 보기"><span class="play-tri">▶</span> 04:00 시연</button>
+        </div>
+
+        <p class="card-summary">
+          편집기나 브라우저를 사람 손으로 일일이 만지지 않고, 조사·생성·합성·집행을 역할별로 3개 툴에 나눴습니다.
+          처음 몇 편은 웹에서 무료 프로모션으로 방향을 잡고, 톤이 확정되면 MCP로 대량 생성으로 넘어가는 순서가 가장 경제적입니다.
+        </p>
+
+        <div class="tool-grid">
+          <div class="tool-box">
+            <span class="tool-role">기획 · 대본 · 자동 편집</span>
+            <span class="tool-name">Claude Opus 5.6</span>
+            <span class="tool-desc">현지 광고 문법 분석, 원어민 대사·프롬프트 작성, 게임 실기 합성·자막·웹 검수 대시보드 제작</span>
+          </div>
+          <div class="tool-box">
+            <span class="tool-role">원어민 실사 UGC 생성</span>
+            <span class="tool-name">Higgsfield Muse Video 2</span>
+            <span class="tool-desc">자연스러운 9:16 폰카 셀피 느낌의 원어민 영상·립싱크·현장감 있는 오디오를 10초 단위로 동시 생성</span>
+          </div>
+          <div class="tool-box">
+            <span class="tool-role">브라우저 수집 · 광고 세팅</span>
+            <span class="tool-name">ego-browser</span>
+            <span class="tool-desc">로그인된 브라우저 세션으로 현지 Meta 광고 라이브러리 수집 및 X 광고 캠페인 세팅·데이터 확인</span>
+          </div>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">방법 A · Claude Code 채팅창 원클릭 설치 <code>Higgsfield 웹 → MCP로 사용해 보기 → Claude Code 탭</code></span>
+            <button class="copy-btn" type="button" data-copy-target="cmd-mcp">복사</button>
+          </div>
+          <pre class="prompt-pre mono" id="cmd-mcp">Set up Higgsfield for me so I can generate images and videos from here.</pre>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">방법 B · 터미널에서 CLI + 스킬 직접 설치</span>
+            <button class="copy-btn" type="button" data-copy-target="cmd-cli">복사</button>
+          </div>
+          <pre class="prompt-pre mono" id="cmd-cli">npm i -g @higgsfield/cli
+higgsfield auth login
+npx skills add higgsfield-ai/skills</pre>
+        </div>
+
+        <div class="meta-note warn">
+          <strong>크레딧 주의:</strong> 전용 링크 7일 무제한은 <strong>Higgsfield 웹 UI 생성 기준</strong>입니다.
+          MCP/CLI로 대량 호출하면 플랜 크레딧이 차감되므로(Muse Video 2 10초 1편당 10크레딧),
+          웹에서 먼저 2~3편 무료 테스트 후 대량 생성 단계에서만 MCP를 연결하는 편이 좋습니다.
+        </div>
+      </article>
+
+      <!-- STEP 02 -->
+      <article class="card" id="s2">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">STEP 02</span>
+              <span class="tag">현지화 리서치</span>
+              <span class="tag">209건 패턴 분석</span>
+            </div>
+            <h2>현지에서 실제로 돌아가는 게임 광고 패턴 먼저 수집하기</h2>
+          </div>
+          <button class="video-jump-btn" type="button" data-play-start="271" title="영상 04:31부터 보기"><span class="play-tri">▶</span> 04:31 시연</button>
+        </div>
+
+        <p class="card-summary">
+          한국식 카피를 그대로 번역하면 현지 피드에서 바로 광고 티가 나고 스크롤됩니다.
+          <code>ego-browser</code>로 타겟 국가(일본·대만)의 Meta 광고 라이브러리에서 실제 집행 중인 모바일 게임 광고를 209건 긁어
+          Opus 5.6에게 훅·화법·카메라 구도 패턴을 뽑게 했습니다.
+        </p>
+
+        <div class="flow">
+          <span class="flow-node">Meta 광고 라이브러리 (JP/TW)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">ego-browser 209건 수집</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">Opus 5.6 패턴·훅 분류</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">현지 UGC 컨셉 12개 도출</span>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">복붙 프롬프트 · 현지 광고 수집 &amp; 컨셉 기획</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-research">복사</button>
+          </div>
+          <pre class="prompt-pre" id="prompt-research">ego-browser로 Meta 광고 라이브러리에서 [타겟 국가: 일본/대만/미국]의
+[장르: 모바일 로그라이크 / 인디 게임 / 생산성 앱] 실제 집행 중인 광고를 100~200건 수집해서 분석해 줘.
+
+1) 오래 집행 중인 소재의 공통 훅(첫 2초 대사 · 화면 구도 · 말투)을 패턴별로 묶어 정리해 줘.
+2) 뻔한 스튜디오 홍보 톤은 빼고, 현지 유저가 방에서 폰카로 찍어 올린 것처럼 자연스러운 UGC 각도 12개를 설계해 줘.
+3) 내 프로덕트 특징([가격/핵심 재미/차별점])이 10초 안에 자연스럽게 녹아들도록 현지 구어체 대본까지 써 줘.</pre>
+        </div>
+      </article>
+
+      <!-- STEP 03 -->
+      <article class="card" id="s3">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">STEP 03</span>
+              <span class="tag">Muse Video 2</span>
+              <span class="tag">웹 3편 → MCP 9편 동시 1분</span>
+            </div>
+            <h2>웹에서 3편 먼저 검증하고, MCP로 나머지 한 번에 뽑기</h2>
+          </div>
+          <button class="video-jump-btn" type="button" data-play-start="301" title="영상 05:01부터 보기"><span class="play-tri">▶</span> 05:01 시연</button>
+        </div>
+
+        <p class="card-summary">
+          처음부터 12편을 한꺼번에 돌리면 조명이나 말투가 광고처럼 인위적으로 나올 때 크레딧을 통째로 날립니다.
+          먼저 Higgsfield 웹(<code>비디오 → Muse Video 2.0 · 9:16 · 10초</code>)에서 3편을 무료로 뽑아 톤을 다듬은 뒤,
+          확정된 스타일 규칙으로 나머지 9편(대만은 12편)을 병렬 호출해 약 1분 만에 한꺼번에 뽑았습니다.
+        </p>
+
+        <div class="flow">
+          <span class="flow-node">웹 3편 무료 테스트</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">조명·어투·발음 규칙 보정</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">MCP 병렬 9~12편 생성 (약 1분)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">원본 UGC 클립 확보</span>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">Muse Video 2 UGC 프롬프트 핵심 규칙 템플릿 (9:16 · 10s)</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-muse">복사</button>
+          </div>
+          <pre class="prompt-pre" id="prompt-muse">Unpolished vertical smartphone front-camera selfie video, authentic handheld feel, slight low-light sensor grain, zero studio lighting.
+[장소·조명: 예) Quiet dimly lit Tokyo apartment at night, soft phone screen glow on face]
+[인물·행동: 예) Natural-looking Japanese gamer in mid 20s, casual sweatshirt, reacting genuinely to camera]
+One continuous unedited take, no cuts.
+Speaks natural casual [언어/억양] in about 9.5 seconds:
+「[대사 — 오독 위험이 있는 한자/고유명사는 발음 그대로 히라가나·표음으로 풀어서 작성]」
+Accurate lip sync, authentic room acoustics.
+No background music, no sound effects, no subtitles, no on-screen text, no logos.</pre>
+        </div>
+
+        <details class="example-details">
+          <summary>영상에 나온 실제 일본어 광고(새벽 3시 침대 POV · ad3) 프롬프트 원문 보기</summary>
+          <div class="example-body">Intimate vertical smartphone selfie video, authentic handheld front-camera look with slight sensor noise. A natural-looking Japanese woman in her mid 20s, wearing a plain loose crew-neck sweatshirt, lies in bed with her head on the pillow and a duvet up to her shoulders at 3AM in a quiet dark Tokyo apartment. Soft blue-white phone screen glow lights her face. She smiles tiredly, a little guilty, and whispers candidly to the camera. One continuous take, no cuts. She speaks authentic colloquial Tokyo Japanese in a soft, close whisper-voice, the whole line in about 9.5 seconds:
+「やばい、いましんやさんじなんだけど…ねなきゃいけないのに、これガチおもろくてやめらんない。ひゃくごじゅうえん買いきりで、こうこくもガチャもゼロだから、ずーっとやっちゃうんだよな…」
+Accurate lip sync, quiet late-night room tone. No background music, no subtitles, no on-screen text, no logos.</div>
+        </details>
+
+        <div class="meta-note">
+          <strong>실전 팁 2가지:</strong> ① <code>No subtitles, no on-screen text, no logos</code>를 꼭 넣어야 영상 안에 깨진 AI 글자가 생기지 않고, 자막은 다음 단계에서 코드로 깔끔하게 얹을 수 있습니다.
+          ② 일본어처럼 한자 읽기 오류가 나기 쉬운 언어는 숫자·한자를 히라가나(<code>ひゃくごじゅうえん</code>, <code>こうこく</code>)로 풀어 쓰면 발음 정확도가 확 올라갑니다.
+        </div>
+      </article>
+
+      <!-- STEP 04 -->
+      <article class="card" id="s4">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">STEP 04</span>
+              <span class="tag">코드 기반 자동 편집</span>
+              <span class="tag">웹 검수 대시보드</span>
+            </div>
+            <h2>실기 영상 자동 합성 + 웹 대시보드에서 12편 한 번에 검수</h2>
+          </div>
+          <button class="video-jump-btn" type="button" data-play-start="326" title="영상 05:26부터 보기"><span class="play-tri">▶</span> 05:26 시연</button>
+        </div>
+
+        <p class="card-summary">
+          24편을 편집 프로그램에 하나씩 올려 자막을 맞추면 하루가 다 갑니다.
+          Opus 5.6에게 AI 인물 클립과 실제 게임 플레이 녹화를 세로 9:16 레이아웃(PiP 또는 상하 분할)으로 자동 합성하고,
+          현지어 자막·가격 배지·CTA까지 코드로 얹은 뒤, 완성본 12편을 한 화면에서 재생·검수할 수 있는 로컬 웹 대시보드까지 만들게 했습니다.
+        </p>
+
+        <div class="flow">
+          <span class="flow-node">AI UGC 클립 + 실기 녹화</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">Opus 5.6 코드 자동 합성·자막</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">로컬 웹 대시보드 생성</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">이상한 컷만 골라 리테이크</span>
+        </div>
+
+        <div class="prompt-block">
+          <div class="prompt-bar">
+            <span class="prompt-label">복붙 프롬프트 · 일괄 합성 + 웹 검수 대시보드</span>
+            <button class="copy-btn" type="button" data-copy-target="prompt-edit">복사</button>
+          </div>
+          <pre class="prompt-pre" id="prompt-edit">생성된 AI 인물 클립([clips 폴더])과 실제 게임 플레이 녹화([gameplay 폴더])를
+9:16 세로 모바일 광고 규격(1080×1920)으로 자동 합성하는 파이프라인을 짜 줘.
+
+1) 게임 실기를 메인으로 두고 AI 인물 클립은 좌상단 PiP(또는 상하 분할)로 자연스럽게 배치해 줘.
+2) 발화 타이밍에 맞춰 가독성 좋은 현지어 자막, 상단 핵심 포인트 배지(예: 가격·무광고), 마지막 CTA를 올려 줘.
+3) 편집이 끝나면 12편을 한 화면에서 바로 재생하고 대본·메모·통과 여부를 체크할 수 있는 단일 HTML 검수 대시보드도 같이 만들어 줘.</pre>
+        </div>
+      </article>
+
+      <!-- STEP 05 -->
+      <article class="card" id="s5">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">STEP 05</span>
+              <span class="tag">X 광고 실전 데이터</span>
+              <span class="tag">실시간 컷오프 최적화</span>
+            </div>
+            <h2>12편 동시 집행 → 비싼 9편 끄고 최저 단가 3편에 집중</h2>
+          </div>
+          <button class="video-jump-btn" type="button" data-play-start="500" title="영상 08:20부터 보기"><span class="play-tri">▶</span> 08:20 시연</button>
+        </div>
+
+        <p class="card-summary">
+          똑같은 게임과 타겟에 일본 12편을 동시에 태워 보니, 어떤 소재는 클릭당 <strong>31원</strong>인데 어떤 소재는 <strong>84원</strong>까지 2배 넘게 차이가 났습니다.
+          감으로 1편만 찍어 올리는 대신 여러 각도로 동시에 테스트한 뒤, 효율이 나쁜 소재를 빠르게 끄고 최저 단가 상위 3편만 남기는 방식이 단가를 크게 낮췄습니다.
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">총 광고비 (X)</div>
+            <div class="metric-val">약 10만 원</div>
+            <div class="metric-sub">일본 + 대만 24편 테스트</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">총 노출 / 링크 클릭</div>
+            <div class="metric-val">24.6만 / 1,460</div>
+            <div class="metric-sub">일본 CTR 0.32%~0.79%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">평균 클릭 단가 (CPC)</div>
+            <div class="metric-val hi">66원</div>
+            <div class="metric-sub">앱스토어 광고(~1,500원) 대비 1/20</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">차트인 &amp; 최종 판매</div>
+            <div class="metric-val">10건</div>
+            <div class="metric-sub">JP 유료전략 34위 · TW RPG 14위</div>
+          </div>
+        </div>
+
+        <div class="flow">
+          <span class="flow-node">12편 동시 집행</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">대만 평균 CPC 125원</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">하위 9편 즉시 OFF</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node hi">상위 3편 CPC 67~76원으로 절감</span>
+        </div>
+
+        <div class="meta-note">
+          <strong>왜 유료 1,100원 게임에서는 적자였을까?</strong>
+          앱스토어에 유입시켜도 결제 버튼 앞에서 망설이는 유료 게임 특성상 전환율이 <strong>0.7% 미만</strong>으로 떨어져
+          설치 1건당 약 1만 원(건당 약 8,900원 손해)이 들었습니다. 반대로 <strong>무료 다운로드 + 인앱결제·광고(높은 LTV)</strong> 구조라면
+          같은 66원 CPC로도 충분히 손익을 맞출 수 있는지 아래 계산기에서 바로 시뮬레이션해 볼 수 있습니다.
+        </div>
+      </article>
+
+      <!-- INTERACTIVE CALCULATOR -->
+      <article class="card" id="calc">
+        <div class="card-head">
+          <div>
+            <div class="card-badge-row">
+              <span class="step-num">CALCULATOR</span>
+              <span class="tag">LTV vs CPI 손익 공식</span>
+            </div>
+            <h2>내 게임·앱은 AI 광고 태우면 남을까? (실시간 손익 계산기)</h2>
+          </div>
+          <button class="video-jump-btn" type="button" data-play-start="549" title="영상 09:09 LTV 설명 보기"><span class="play-tri">▶</span> 09:09 설명</button>
+        </div>
+
+        <p class="card-summary">
+          유료 광고의 핵심은 딱 하나입니다. <code>설치당 단가(CPI) = 클릭당 단가(CPC) ÷ 스토어 전환율(CVR)</code>이
+          유저 1명당 기대 수익(<code>LTV</code>)보다 낮으면 광고를 태울수록 남고, 높으면 적자입니다.
+        </p>
+
+        <div class="calc-presets" aria-label="시나리오 프리셋">
+          <button class="preset-btn" type="button" data-preset="paid">조선 스쿼드 실측 (유료 1,100원)</button>
+          <button class="preset-btn active" type="button" data-preset="free">무료 인디 게임 (CPI 1,000원 가정)</button>
+          <button class="preset-btn" type="button" data-preset="hit">고전환 무료 게임 + 인앱결제</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <div class="calc-field-top">
+              <label for="cpcInput">클릭 단가 (CPC)</label>
+              <input class="calc-num-input" id="cpcInput" type="number" min="10" max="2000" step="1" value="66" />
+            </div>
+            <input id="cpcRange" type="range" min="10" max="500" step="1" value="66" />
+            <div class="calc-hint">이번 X 실전 평균 66원 (최저 31원)</div>
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-field-top">
+              <label for="cvrInput">스토어 전환율 (%)</label>
+              <input class="calc-num-input" id="cvrInput" type="number" min="0.1" max="50" step="0.1" value="6.6" />
+            </div>
+            <input id="cvrRange" type="range" min="0.2" max="30" step="0.1" value="6.6" />
+            <div class="calc-hint">스토어 클릭 → 설치 비율 (유료 ~0.7%)</div>
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-field-top">
+              <label for="ltvInput">유저당 수익 (LTV)</label>
+              <input class="calc-num-input" id="ltvInput" type="number" min="100" max="50000" step="100" value="1500" />
+            </div>
+            <input id="ltvRange" type="range" min="500" max="10000" step="100" value="1500" />
+            <div class="calc-hint">1명당 광고·인앱결제 기대 순수익 (원)</div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="calc-out-box">
+            <span class="calc-out-label">설치 1건당 비용 (CPI)</span>
+            <span class="calc-out-val" id="outCpi">1,000원</span>
+          </div>
+          <div class="calc-out-box">
+            <span class="calc-out-label">유저 1명당 순손익 (LTV − CPI)</span>
+            <span class="calc-out-val profit" id="outNet">+500원</span>
+          </div>
+          <div class="calc-out-box">
+            <span class="calc-out-label">광고 수익률 (ROAS)</span>
+            <span class="calc-out-val profit" id="outRoas">150%</span>
+          </div>
+        </div>
+
+        <div class="calc-verdict profit" id="outVerdict">
+          흑자 구간: 유저 1명을 1,000원에 데려와 1,500원을 버는 구조입니다. 소재 단가를 더 깎을수록 스케일업 여지가 커집니다.
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div>© 2026 HyunSeob · 허드 AI</div>
+      <div class="footer-links">
+        <a href="/">hyunseob.me</a>
+        <a href="/orchestration">멀티 AI 오케스트레이션</a>
+        <a href="https://hyunseob.me/higgsfield" target="_blank" rel="noopener noreferrer" data-track-target="ai-ads-higgsfield-footer">Higgsfield 7일 무료 ↗</a>
+        <a href="https://www.youtube.com/@heyhudai" target="_blank" rel="noopener noreferrer">YouTube (@heyhudai)</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const VIDEO_ID = 'mwaTaIaZJWY';
+      const CHAPTER_LABELS = {
+        0: 'AI로 게임 광고 24편 만들어서 돌려봤습니다',
+        102: '01:42 · 역할 분담 (Opus 5.6 + Muse Video 2)',
+        152: '02:32 · 완성된 일본 AI 광고 한 편 풀 재생',
+        204: '03:24 · 힉스필드 웹 Muse Video 2.0 따라 하기',
+        240: '04:00 · MCP로 클로드 코드에 연결하는 법',
+        271: '04:31 · 일본 모바일 게임 광고 209건 조사',
+        301: '05:01 · 3편 테스트 후 9편 동시 생성 (1분)',
+        326: '05:26 · 코드로 자동 편집하고 웹 대시보드로 검수',
+        500: '08:20 · 최종 노출 · 클릭 · 판매량 · 건당 손익 결산',
+        549: '09:09 · 유료 게임 전환율 한계와 무료 게임 LTV 공식',
+      };
+
+      const FULL_WORKFLOW_PROMPT = `나는 내 게임(또는 앱)의 해외 숏폼 영상 광고를 AI로 대량 제작해서 테스트하려고 해.
+허드 AI의 "AI 해외 게임 광고 24편 워크플로"를 내 프로덕트에 맞게 적용해 줘.
+
+[내 프로덕트 정보]
+- 이름 / 한 줄 설명: (여기에 입력)
+- 수익 모델 (무료+인앱/광고 or 유료): (여기에 입력)
+- 타겟 국가 / 언어: (예: 일본 / 대만 / 미국)
+
+[진행 순서]
+1. 현지 광고 조사: ego-browser로 Meta 광고 라이브러리에서 타겟 국가의 경쟁작 광고 100건 이상을 수집하고, 스튜디오 홍보 톤이 아닌 자연스러운 폰카 UGC 훅·대사 패턴을 정리해 줘.
+2. 대본 & Muse Video 2 프롬프트 설계: 먼저 테스트할 3개 각도(9:16, 10초, 원테이크 폰카 셀피, 자막/배경음악/로고 없음)의 영어 장면 묘사 + 현지 구어체 대사를 짜 줘. (오독 위험 한자는 발음대로 풀어서 표기)
+3. 소수 검증 후 대량 생성: 내가 Higgsfield 웹에서 3편 무료 테스트를 확인하면, 확정된 톤으로 나머지 9편을 Higgsfield MCP/CLI로 병렬 생성할 파이프라인을 준비해 줘. (크레딧 상한선 포함)
+4. 코드 기반 자동 편집 & 검수 대시보드: AI 인물 클립 + 실제 플레이 녹화를 9:16으로 합성하고 현지어 자막·CTA를 얹은 뒤, 12편을 한 화면에서 재생·검수할 단일 HTML 대시보드를 만들어 줘.
+
+먼저 내 프로덕트 정보를 바탕으로 Step 1과 Step 2 계획부터 제안해 줘.`;
+
+      // Toast
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      async function copyText(text, btn) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast('클립보드에 복사했습니다');
+        if (btn) {
+          const prev = btn.textContent;
+          btn.classList.add('copied');
+          if (!btn.querySelector('svg')) btn.textContent = '복사됨 ✓';
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            if (!btn.querySelector('svg')) btn.textContent = prev;
+          }, 1600);
+        }
+      }
+
+      document.getElementById('copyFullWorkflowBtn')?.addEventListener('click', (e) => {
+        copyText(FULL_WORKFLOW_PROMPT, e.currentTarget);
+      });
+
+      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (target) copyText(target.textContent || '', btn);
+        });
+      });
+
+      // Theme toggle (syncs with hyunseob.me)
+      const themeBtn = document.getElementById('themeBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      function renderThemeIcon(theme) {
+        if (!themeIcon) return;
+        themeIcon.innerHTML = theme === 'dark'
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      }
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#09090b' : '#f4f4f6';
+        renderThemeIcon(theme);
+        if (persist) {
+          try { localStorage.setItem('hyunseob-theme', theme); } catch {}
+        }
+      }
+      renderThemeIcon(document.documentElement.getAttribute('data-theme') || 'dark');
+      themeBtn?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+      });
+
+      // Video Lite Embed + In-Page PiP
+      (() => {
+        const card = document.getElementById('video-card');
+        const slot = document.getElementById('videoSlot');
+        const shell = document.getElementById('videoShell');
+        const stage = document.getElementById('videoStage');
+        const closeBtn = document.getElementById('videoCloseBtn');
+        const pipCloseBtn = document.getElementById('pipCloseBtn');
+        const pipSizeBtn = document.getElementById('pipSizeBtn');
+        const pipReturnBtn = document.getElementById('pipReturnBtn');
+        const dockInlineBtn = document.getElementById('videoDockInlineBtn');
+        const pipTitle = document.getElementById('videoPipTitle');
+        const chapterChips = Array.from(document.querySelectorAll('.chapter-chip'));
+        if (!card || !slot || !shell || !stage) return;
+
+        const thumbHtml = stage.innerHTML;
+        let isPlaying = false;
+        let slotVisible = true;
+        let forcePip = false;
+
+        function syncPipState() {
+          const shouldPip = isPlaying && (forcePip || !slotVisible);
+          shell.classList.toggle('is-pip', shouldPip);
+          card.classList.toggle('pip-active', shouldPip);
+          card.classList.toggle('playing', isPlaying && !shouldPip);
+        }
+
+        function checkSlotInView() {
+          const rect = slot.getBoundingClientRect();
+          return rect.bottom > 80 && rect.top < window.innerHeight - 40;
+        }
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            slotVisible = entries[0]?.isIntersecting ?? true;
+            syncPipState();
+          }, { threshold: 0.15 });
+          io.observe(slot);
+        }
+
+        function playAt(sec, preferPip) {
+          const start = Number.isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;
+          const params = new URLSearchParams({ autoplay: '1', rel: '0', modestbranding: '1' });
+          if (start > 0) params.set('start', String(start));
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?${params.toString()}`;
+          iframe.title = 'AI로 게임 광고 24편 만들어서 돌려봤습니다';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          stage.innerHTML = '';
+          stage.appendChild(iframe);
+          isPlaying = true;
+          closeBtn.hidden = false;
+          if (pipTitle) pipTitle.textContent = CHAPTER_LABELS[start] || '실전 시연 영상';
+          chapterChips.forEach((chip) => {
+            chip.classList.toggle('active', Number(chip.getAttribute('data-play-start')) === start);
+          });
+          slotVisible = checkSlotInView();
+          forcePip = Boolean(preferPip);
+          syncPipState();
+        }
+
+        function closePlayer() {
+          isPlaying = false;
+          forcePip = false;
+          stage.innerHTML = thumbHtml;
+          card.classList.remove('playing', 'pip-active');
+          shell.classList.remove('is-pip', 'pip-lg');
+          if (pipSizeBtn) pipSizeBtn.textContent = '크게';
+          closeBtn.hidden = true;
+          chapterChips.forEach((chip) => chip.classList.remove('active'));
+          bindThumb();
+        }
+
+        function bindThumb() {
+          stage.querySelector('#videoPlayBtn')?.addEventListener('click', () => playAt(0, false));
+        }
+
+        bindThumb();
+        closeBtn.addEventListener('click', closePlayer);
+        pipCloseBtn?.addEventListener('click', closePlayer);
+        pipSizeBtn?.addEventListener('click', () => {
+          const expanded = shell.classList.toggle('pip-lg');
+          pipSizeBtn.textContent = expanded ? '작게' : '크게';
+        });
+        const dockToInline = () => {
+          forcePip = false;
+          slotVisible = true;
+          syncPipState();
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        pipReturnBtn?.addEventListener('click', dockToInline);
+        dockInlineBtn?.addEventListener('click', dockToInline);
+
+        document.querySelectorAll('[data-play-start]').forEach((el) => {
+          if (el.id === 'videoPlayBtn') return;
+          el.addEventListener('click', () => {
+            const sec = Number(el.getAttribute('data-play-start') || 0);
+            playAt(sec, el.classList.contains('video-jump-btn'));
+          });
+        });
+      })();
+
+      // Interactive LTV / CPI Calculator
+      (() => {
+        const cpcIn = document.getElementById('cpcInput');
+        const cpcRg = document.getElementById('cpcRange');
+        const cvrIn = document.getElementById('cvrInput');
+        const cvrRg = document.getElementById('cvrRange');
+        const ltvIn = document.getElementById('ltvInput');
+        const ltvRg = document.getElementById('ltvRange');
+        const outCpi = document.getElementById('outCpi');
+        const outNet = document.getElementById('outNet');
+        const outRoas = document.getElementById('outRoas');
+        const outVerdict = document.getElementById('outVerdict');
+        const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+
+        const PRESETS = {
+          paid: { cpc: 66, cvr: 0.7, ltv: 1100 },
+          free: { cpc: 66, cvr: 6.6, ltv: 1500 },
+          hit:  { cpc: 50, cvr: 12.0, ltv: 2500 },
+        };
+
+        function update() {
+          const cpc = Math.max(1, Number(cpcIn.value) || 66);
+          const cvr = Math.max(0.05, Number(cvrIn.value) || 0.7);
+          const ltv = Math.max(0, Number(ltvIn.value) || 0);
+          const cpi = Math.round(cpc / (cvr / 100));
+          const net = Math.round(ltv - cpi);
+          const roas = cpi > 0 ? Math.round((ltv / cpi) * 100) : 0;
+          const isProfit = net >= 0;
+
+          outCpi.textContent = `${cpi.toLocaleString('ko-KR')}원`;
+          outNet.textContent = `${net >= 0 ? '+' : ''}${net.toLocaleString('ko-KR')}원`;
+          outRoas.textContent = `${roas.toLocaleString('ko-KR')}%`;
+
+          outNet.className = `calc-out-val ${isProfit ? 'profit' : 'loss'}`;
+          outRoas.className = `calc-out-val ${isProfit ? 'profit' : 'loss'}`;
+          outVerdict.className = `calc-verdict ${isProfit ? 'profit' : 'loss'}`;
+          outVerdict.textContent = isProfit
+            ? `흑자 구간: 유저 1명을 ${cpi.toLocaleString('ko-KR')}원에 데려와 ${ltv.toLocaleString('ko-KR')}원을 버는 구조입니다. 소재 A/B로 CPC를 더 낮출수록 광고 예산을 늘릴 수 있습니다.`
+            : `적자 구간: 유저 1명을 데려오는 데 ${cpi.toLocaleString('ko-KR')}원이 들지만 기대 수익이 ${ltv.toLocaleString('ko-KR')}원입니다. 손익분기점을 넘기려면 전환율을 ${(cpc / Math.max(1, ltv) * 100).toFixed(1)}% 이상으로 올리거나 LTV를 ${cpi.toLocaleString('ko-KR')}원 이상으로 설계해야 합니다.`;
+        }
+
+        function bindPair(numEl, rngEl) {
+          numEl.addEventListener('input', () => {
+            rngEl.value = numEl.value;
+            presetBtns.forEach((b) => b.classList.remove('active'));
+            update();
+          });
+          rngEl.addEventListener('input', () => {
+            numEl.value = rngEl.value;
+            presetBtns.forEach((b) => b.classList.remove('active'));
+            update();
+          });
+        }
+        bindPair(cpcIn, cpcRg);
+        bindPair(cvrIn, cvrRg);
+        bindPair(ltvIn, ltvRg);
+
+        presetBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = PRESETS[btn.getAttribute('data-preset')];
+            if (!p) return;
+            cpcIn.value = cpcRg.value = String(p.cpc);
+            cvrIn.value = cvrRg.value = String(p.cvr);
+            ltvIn.value = ltvRg.value = String(p.ltv);
+            presetBtns.forEach((b) => b.classList.toggle('active', b === btn));
+            update();
+          });
+        });
+
+        update();
+      })();
+
+      // Click & pageview tracking (hyunseob.me D1 analytics)
+      document.querySelectorAll('[data-track-target]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-track-target');
+          const url = el.getAttribute('href') || '';
+          try {
+            fetch('/api/event', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ kind: 'click', target, url, ref: document.referrer || '' }),
+              keepalive: true,
+            }).catch(() => {});
+          } catch {}
+        });
+      });
+
+      try {
+        fetch('/api/event', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ kind: 'view', target: 'ai-ads', ref: document.referrer || '' }),
+          keepalive: true,
+        }).catch(() => {});
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
